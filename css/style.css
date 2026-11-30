@@ -1,96 +1,67 @@
-/* style.css — Dilemmes */
+/* style.css — Dilemmes, direction « poste de nuit »
+   Une nuit bleu encre, du texte ivoire, et une seule lumière : l'ambre d'un
+   feu de signalisation, réservé à l'action principale, à la position sur la
+   voie et au radar. */
 
-:root {
-  --fond: #f7f6f2;
-  --fond-carte: #ffffff;
-  --texte: #1d2330;
-  --texte-doux: #4f5768;
-  --bordure: #d6d9df;
-  --accent: #3a5ba0;
-  --accent-texte: #ffffff;
-  --accent-survol: #2f4b86;
-  --option-fond: #eef1f7;
-  --option-survol: #dfe5f1;
-  --neutre: #5a6272;
-  --focus: #e0a100;
-  --rayon: 12px;
-  --ombre: 0 2px 12px rgb(0 0 0 / 0.06);
-  color-scheme: light;
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("../fonts/atkinson-hyperlegible-next.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url("../fonts/newsreader.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --fond: #14171d;
-    --fond-carte: #1d2129;
-    --texte: #e8eaee;
-    --texte-doux: #b0b6c2;
-    --bordure: #363c48;
-    --accent: #7c9be0;
-    --accent-texte: #10131a;
-    --accent-survol: #9ab2ea;
-    --option-fond: #262c38;
-    --option-survol: #313848;
-    --neutre: #b0b6c2;
-    --ombre: none;
-    color-scheme: dark;
-  }
+:root {
+  /* Rampe neutre teintée nuit */
+  --nuit: #0d1220;
+  --surface: #151b2b;
+  --relief: #1d2437;
+  --relief-survol: #252d43;
+  --filet: rgb(236 232 223 / 0.09);
+  --filet-fort: rgb(236 232 223 / 0.18);
+  --texte: #ece8df;
+  --texte-2: #aab0bf;
+  --texte-3: #858da0;
+  --rail: #3a4357;
+
+  /* La seule couleur */
+  --ambre: #e9a845;
+  --ambre-survol: #f1b95f;
+  --sur-ambre: #1a1408;
+
+  --focus: #f3d29a;
+
+  --police: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --police-lecture: "Newsreader", Georgia, "Times New Roman", serif;
+
+  --courbe: cubic-bezier(0.22, 1, 0.36, 1);
+  --rayon-ctrl: 10px;
+  --rayon-bloc: 14px;
+
+  color-scheme: dark;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { font-size: 100%; }
-
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--fond);
+  background: var(--nuit);
   color: var(--texte);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  font-size: 1.0625rem;
+  font-family: var(--police);
+  font-size: 1.0625rem; /* 17px */
   line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
 }
 
-main {
-  max-width: 44rem;
-  margin: 0 auto;
-  padding: 1.5rem 1rem 3rem;
-}
-
-.ecran:focus { outline: none; }
 [hidden] { display: none !important; }
-
-.carte {
-  background: var(--fond-carte);
-  border: 1px solid var(--bordure);
-  border-radius: var(--rayon);
-  box-shadow: var(--ombre);
-  padding: 1.75rem 1.5rem;
-}
-
-.carte-centree { text-align: center; padding: 3rem 1.5rem; }
-
-h1, h2, h3 { line-height: 1.25; margin: 0 0 0.75rem; }
-h1 { font-size: 2.5rem; }
-h2 { font-size: 1.6rem; }
-h3 { font-size: 1.15rem; }
-
-.surtitre {
-  margin: 0 0 0.25rem;
-  color: var(--texte-doux);
-  font-size: 0.85rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-.accroche { font-size: 1.2rem; margin: 0 0 0.5rem; }
-.duree { color: var(--texte-doux); margin: 0 0 2rem; }
-.aide { color: var(--texte-doux); font-size: 0.95rem; }
-
-code {
-  background: var(--option-fond);
-  padding: 0.1em 0.35em;
-  border-radius: 4px;
-  font-size: 0.9em;
-}
 
 .sr-only {
   position: absolute;
@@ -100,218 +71,459 @@ code {
   white-space: nowrap;
 }
 
-/* --- Boutons -------------------------------------------------------------- */
+code {
+  font-size: 0.9em;
+  background: var(--relief);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+/* Chiffres : Newsreader, dont le zéro n'est pas barré. */
+.progression-texte,
+.minuteur-secondes,
+.jauge-valeur,
+.liste-scores strong {
+  font-family: var(--police-lecture);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.liste-scores strong, .jauge-valeur { font-size: 1.125rem; }
+
+/* --- Cadre -------------------------------------------------------------- */
+
+.entete {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 24px 32px 0;
+}
+.marque {
+  font-family: var(--police-lecture);
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: var(--texte-2);
+}
+
+main {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 32px 96px;
+}
+
+.ecran:focus { outline: none; }
+.ecran:not([hidden]) { animation: entree 400ms var(--courbe) both; }
+@keyframes entree {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
+/* Colonne de lecture pour les écrans de texte */
+.colonne {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding-top: 64px;
+}
+
+/* --- Typographie -------------------------------------------------------- */
+
+h1, h2, h3 { margin: 0; font-weight: 500; }
+
+.titre-affiche {
+  font-family: var(--police-lecture);
+  font-size: clamp(2.5rem, 1.6rem + 3.4vw, 4.25rem);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  font-weight: 400;
+  max-width: 15ch;
+  text-wrap: balance;
+}
+.titre-page {
+  font-family: var(--police-lecture);
+  font-size: 2.25rem;
+  line-height: 1.15;
+  font-weight: 400;
+  margin-bottom: 24px;
+}
+.chapo {
+  font-family: var(--police-lecture);
+  font-size: 1.3125rem;
+  line-height: 1.6;
+  color: var(--texte-2);
+  max-width: 32rem;
+  margin: 24px 0 40px;
+}
+.aide { color: var(--texte-2); margin: 0 0 32px; }
+.etiquette { color: var(--texte-2); margin: 0 0 8px; }
+
+/* --- Boutons ------------------------------------------------------------ */
 
 .bouton {
   font: inherit;
   font-weight: 600;
-  border-radius: 10px;
-  border: 2px solid transparent;
-  padding: 0.85rem 1.5rem;
+  min-height: 48px;
+  padding: 12px 24px;
+  border-radius: var(--rayon-ctrl);
+  border: 1px solid transparent;
   cursor: pointer;
-  min-height: 3rem;
-  transition: background-color 0.15s, border-color 0.15s;
+  transition: background-color 150ms var(--courbe), border-color 150ms var(--courbe), transform 120ms var(--courbe);
 }
-.bouton:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 2px;
+.bouton:active:not(:disabled) { transform: scale(0.98); }
+.bouton:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
 }
-.bouton:disabled { cursor: default; opacity: 0.7; }
+.bouton:disabled { cursor: default; }
 
-.bouton-principal { background: var(--accent); color: var(--accent-texte); }
-.bouton-principal:hover:not(:disabled) { background: var(--accent-survol); }
+.bouton-principal { background: var(--ambre); color: var(--sur-ambre); }
 
 .bouton-secondaire {
-  background: transparent;
-  color: var(--accent);
-  border-color: var(--accent);
-}
-.bouton-secondaire:hover:not(:disabled) { background: var(--option-fond); }
-
-/* Toutes les options ont exactement le même style, y compris « ne rien faire ». */
-.bouton-option {
-  display: block;
-  width: 100%;
-  text-align: left;
-  background: var(--option-fond);
+  background: var(--relief);
   color: var(--texte);
-  border-color: var(--bordure);
-  font-weight: 600;
-}
-.bouton-option:hover:not(:disabled) {
-  background: var(--option-survol);
-  border-color: var(--accent);
+  border-color: var(--filet);
 }
 
-.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
 .actions-egales > .bouton { flex: 1 1 12rem; }
 
-/* --- Avertissement / formulaire ------------------------------------------ */
+/* --- 1. Accueil --------------------------------------------------------- */
 
-.liste-avertissement { padding-left: 1.2rem; }
-.liste-avertissement li { margin-bottom: 0.75rem; }
+.ecran-accueil {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 48px;
+  min-height: calc(100vh - 72px);
+  padding: 32px 0 48px;
+}
+.ecran-accueil .accueil-texte { padding-bottom: 32px; }
 
-.champ { margin: 1.1rem 0; }
-.champ label { display: block; font-weight: 600; margin-bottom: 0.35rem; }
+.aiguillage { width: 100%; max-height: 78vh; justify-self: center; }
+.aiguillage .traverses path { stroke: var(--relief-survol); }
+.aiguillage .rails { fill: #8c94a8; }
+.feu-mat { stroke: var(--rail); stroke-width: 4; }
+.feu-boitier { fill: var(--surface); stroke: var(--filet-fort); }
+.feu-eteint { fill: var(--relief-survol); }
+.feu-allume { fill: var(--ambre); }
+
+/* --- 2. Avertissement --------------------------------------------------- */
+
+.avertissements { margin: 0; }
+.avertissements dt {
+  font-weight: 600;
+  padding-top: 20px;
+  border-top: 1px solid var(--filet);
+}
+.avertissements dt:first-child { border-top: 0; padding-top: 0; }
+.avertissements dd {
+  margin: 4px 0 20px;
+  color: var(--texte-2);
+}
+
+/* --- 3. Formulaire ------------------------------------------------------ */
+
+.champs { display: grid; gap: 20px; }
+.champ label { display: block; font-weight: 600; margin-bottom: 8px; }
 .champ select {
   width: 100%;
+  min-height: 48px;
   font: inherit;
-  padding: 0.7rem 0.75rem;
-  border-radius: 8px;
-  border: 1px solid var(--bordure);
-  background: var(--fond-carte);
   color: var(--texte);
+  background-color: var(--surface);
+  border: 1px solid var(--filet-fort);
+  border-radius: var(--rayon-ctrl);
+  padding: 10px 44px 10px 16px;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23aab0bf' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  transition: border-color 150ms var(--courbe);
 }
-.champ select:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
 
-/* --- Dilemme -------------------------------------------------------------- */
+/* --- 4. Dilemme --------------------------------------------------------- */
 
 .progression {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 1.25rem;
-  color: var(--texte-doux);
-  font-size: 0.95rem;
-  font-variant-numeric: tabular-nums;
+  gap: 16px;
+  margin-bottom: 48px;
 }
-.progression-barre {
+/* La voie : deux rails, une traverse par dilemme. */
+.voie {
+  position: relative;
   flex: 1;
-  height: 6px;
-  background: var(--option-fond);
-  border-radius: 3px;
-  overflow: hidden;
+  display: flex;
+  justify-content: space-between;
+  height: 20px;
+  padding: 0 2px;
 }
-#progression-remplissage {
-  height: 100%;
-  background: var(--accent);
-  transition: width 0.3s;
+.voie::before,
+.voie::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  height: 2px;
+  background: var(--rail);
+}
+.voie::before { top: 5px; }
+.voie::after { bottom: 5px; }
+.traverse {
+  position: relative;
+  z-index: 1;
+  width: 4px;
+  height: 20px;
+  border-radius: 1px;
+  background: var(--relief-survol);
+  transition: background-color 300ms var(--courbe);
+}
+.traverse.faite { background: var(--texte-3); }
+.traverse.courante { background: var(--ambre); }
+.progression-texte {
+  color: var(--texte-2);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
-.texte-dilemme { font-size: 1.1rem; margin: 0 0 1.5rem; }
+.titre-dilemme {
+  font-family: var(--police-lecture);
+  font-size: clamp(2rem, 1.6rem + 1.6vw, 2.75rem);
+  line-height: 1.1;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  margin-bottom: 24px;
+}
+.texte-dilemme {
+  font-family: var(--police-lecture);
+  font-size: 1.3125rem; /* 21px */
+  line-height: 1.65;
+  margin: 0 0 40px;
+  max-width: 62ch;
+  hanging-punctuation: first;
+}
 
-.options { display: grid; gap: 0.75rem; }
+.options { display: grid; gap: 12px; }
 @media (min-width: 640px) {
   .options { grid-template-columns: 1fr 1fr; }
   .options-trois { grid-template-columns: 1fr; }
-  .bouton-option { text-align: center; }
-  .options-trois .bouton-option { text-align: left; }
 }
+/* Toutes les options ont le même poids visuel, « ne rien faire » compris. */
+.bouton-option {
+  display: block;
+  width: 100%;
+  min-height: 64px;
+  padding: 16px 20px;
+  text-align: left;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+  background: var(--surface);
+  color: var(--texte);
+  border-color: var(--filet-fort);
+}
+.bouton-option:disabled { opacity: 0.6; }
 
-/* Minuteur : couleur neutre, pour ne pas paniquer le joueur. */
+/* Minuteur : neutre, pour informer sans affoler. */
 .minuteur {
-  border: 1px solid var(--bordure);
-  border-radius: 10px;
-  padding: 0.75rem 1rem;
-  margin-bottom: 1.25rem;
-  background: var(--option-fond);
+  margin: 0 0 32px;
+  padding: 16px 20px;
+  border-radius: var(--rayon-ctrl);
+  background: var(--surface);
+  border: 1px solid var(--filet);
 }
-.minuteur-annonce { margin: 0 0 0.6rem; font-size: 0.95rem; }
-.minuteur-ligne { display: flex; align-items: center; gap: 0.75rem; }
+.minuteur-annonce { margin: 0 0 12px; color: var(--texte-2); font-family: var(--police-lecture); font-size: 1.0625rem; line-height: 1.5; }
+.minuteur-ligne { display: flex; align-items: center; gap: 16px; }
 .minuteur-barre {
   flex: 1;
-  height: 8px;
-  background: var(--bordure);
-  border-radius: 4px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--relief-survol);
   overflow: hidden;
 }
-#minuteur-remplissage { height: 100%; background: var(--neutre); }
+#minuteur-remplissage {
+  height: 100%;
+  width: 100%;
+  background: var(--texte);
+  transform-origin: left center;
+}
 .minuteur-secondes {
-  font-weight: 700;
-  min-width: 3ch;
+  min-width: 4ch;
   text-align: right;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
-/* --- Résultats ------------------------------------------------------------ */
+/* --- 5. Résultats ------------------------------------------------------- */
 
-.description-profil { font-size: 1.05rem; }
+.ecran-resultats { padding-top: 48px; }
 
-.radar-conteneur {
-  position: relative;
-  max-width: 32rem;
-  margin: 1.5rem auto 0.5rem;
+.portrait {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 48px;
+  align-items: center;
+}
+.nom-profil {
+  font-family: var(--police-lecture);
+  font-size: clamp(2.5rem, 1.8rem + 2.6vw, 3.75rem);
+  line-height: 1.05;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  margin-bottom: 24px;
+}
+.description-profil {
+  font-family: var(--police-lecture);
+  font-size: 1.25rem;
+  line-height: 1.6;
+  margin: 0;
+  max-width: 34rem;
 }
 
+.radar { margin: 0; }
+.radar-toile { position: relative; width: 100%; aspect-ratio: 1 / 1; max-width: 600px; margin: 0 auto; }
+.radar-toile canvas { width: 100% !important; height: 100% !important; }
+
+/* Alternative texte au radar */
 .liste-scores {
   list-style: none;
   padding: 0;
-  margin: 0 0 1rem;
+  margin: 16px auto 0;
+  max-width: 600px;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
-  gap: 0.25rem 1.25rem;
-  font-size: 0.92rem;
-  color: var(--texte-doux);
+  grid-template-columns: 1fr 1fr;
+  gap: 0 32px;
+  font-size: 0.9375rem;
+  color: var(--texte-2);
 }
 .liste-scores li {
   display: flex;
   justify-content: space-between;
-  border-bottom: 1px dotted var(--bordure);
-  padding: 0.2rem 0;
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--filet);
   cursor: help;
 }
-.liste-scores strong { color: var(--texte); font-variant-numeric: tabular-nums; }
+.liste-scores strong { color: var(--texte); font-weight: 600; font-variant-numeric: tabular-nums; }
 
-.bloc-resultat {
-  border-top: 1px solid var(--bordure);
-  padding-top: 1.25rem;
-  margin-top: 1.25rem;
+.mesures {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  margin-top: 64px;
+  padding-top: 40px;
+  border-top: 1px solid var(--filet);
 }
+.titre-mesure {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+.jauge-valeur { font-variant-numeric: tabular-nums; }
+.mesure p { color: var(--texte-2); margin: 16px 0 0; max-width: 34rem; }
 
-/* Curseur Instinctif / Réfléchi : aucune extrémité n'est « meilleure »,
-   donc piste neutre, sans dégradé rouge/vert. */
-.curseur { display: flex; align-items: center; gap: 0.75rem; font-size: 0.95rem; }
-.curseur-borne { color: var(--texte-doux); font-weight: 600; }
+/* Curseur Instinctif / Réfléchi : aucune extrémité n'est meilleure,
+   donc une piste neutre et une pastille ivoire. */
 .curseur-piste {
   position: relative;
-  flex: 1;
-  height: 6px;
-  margin: 0 12px;
-  background: var(--bordure);
-  border-radius: 3px;
+  height: 4px;
+  margin: 10px 10px 0;
+  border-radius: 2px;
+  background: var(--rail);
 }
 .curseur-pastille {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 22px;
-  height: 22px;
-  margin: -11px 0 0 -11px;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
   border-radius: 50%;
   background: var(--texte);
-  border: 3px solid var(--fond-carte);
-  box-shadow: 0 0 0 1px var(--texte);
-  transition: left 0.6s ease-out;
+  box-shadow: 0 0 0 4px var(--nuit);
+}
+.curseur-bornes {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 16px;
+  font-size: 0.9375rem;
+  color: var(--texte-3);
 }
 
 .jauge {
-  height: 12px;
-  background: var(--option-fond);
-  border: 1px solid var(--bordure);
-  border-radius: 6px;
+  height: 4px;
+  margin-top: 18px;
+  border-radius: 2px;
+  background: var(--rail);
   overflow: hidden;
 }
 .jauge-remplissage {
   height: 100%;
-  width: 0;
-  background: var(--accent);
-  transition: width 0.6s ease-out;
+  background: var(--texte);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 600ms var(--courbe);
 }
-.jauge-valeur { font-variant-numeric: tabular-nums; }
 
-.textes-marques { padding-left: 1.2rem; margin: 0; }
-.textes-marques li { margin-bottom: 0.6rem; }
+.ressort {
+  margin-top: 48px;
+  padding-top: 40px;
+  border-top: 1px solid var(--filet);
+}
+.textes-marques {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 16px;
+  max-width: 44rem;
+}
+.textes-marques li {
+  font-family: var(--police-lecture);
+  font-size: 1.1875rem;
+  line-height: 1.55;
+  padding-left: 20px;
+  border-left: 2px solid var(--rail);
+}
 
-/* --- Mobile --------------------------------------------------------------- */
+
+/* Survols : seulement avec une souris, pour qu'un toucher ne reste pas « collé ». */
+@media (hover: hover) {
+  .bouton-principal:hover:not(:disabled) { background: var(--ambre-survol); }
+  .bouton-secondaire:hover:not(:disabled) { background: var(--relief-survol); border-color: var(--filet-fort); }
+  .champ select:hover { border-color: var(--texte-3); }
+  .bouton-option:hover:not(:disabled) {
+    background: var(--relief);
+    border-color: var(--texte-3);
+  }
+}
+
+/* --- Petits écrans ------------------------------------------------------ */
+
+@media (max-width: 860px) {
+  .ecran-accueil {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    gap: 24px;
+    padding-top: 48px;
+  }
+  .aiguillage { max-height: 340px; }
+  .portrait { grid-template-columns: 1fr; gap: 32px; }
+  .mesures { grid-template-columns: 1fr; gap: 40px; }
+}
 
 @media (max-width: 480px) {
-  main { padding: 0.75rem 0.75rem 2rem; }
-  .carte { padding: 1.25rem 1rem; }
-  .carte-centree { padding: 2rem 1rem; }
-  h1 { font-size: 2rem; }
-  h2 { font-size: 1.35rem; }
+  .entete { padding: 20px 20px 0; }
+  main { padding: 0 20px 64px; }
+  .colonne { padding-top: 40px; }
+  .titre-page { font-size: 1.875rem; }
+  .texte-dilemme { font-size: 1.1875rem; }
+  .progression { margin-bottom: 32px; }
+  .liste-scores { grid-template-columns: 1fr; }
+  .actions > .bouton { flex: 1 1 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * { transition: none !important; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

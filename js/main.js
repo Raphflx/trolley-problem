@@ -80,7 +80,7 @@ function demarrerMinuteur(dilemme) {
     const reste = Math.max(0, fin - performance.now());
     const secondes = Math.ceil(reste / 1000);
     $('#minuteur-secondes').textContent = `${secondes} s`;
-    $('#minuteur-remplissage').style.width = `${(reste / duree) * 100}%`;
+    $('#minuteur-remplissage').style.transform = `scaleX(${reste / duree})`;
     for (const seuil of ANNONCES_MINUTEUR) {
       if (secondes <= seuil && !etat.minuteur.annonces.has(seuil) && seuil < dilemme.minuteur) {
         etat.minuteur.annonces.add(seuil);
@@ -97,13 +97,29 @@ function demarrerMinuteur(dilemme) {
   tick();
 }
 
+/** La progression : une traverse par dilemme, la courante en ambre. */
+function afficherVoie(index, total) {
+  const voie = $('#voie');
+  if (voie.children.length !== total) {
+    voie.replaceChildren(...Array.from({ length: total }, () => {
+      const t = document.createElement('span');
+      t.className = 'traverse';
+      return t;
+    }));
+  }
+  [...voie.children].forEach((t, i) => {
+    t.classList.toggle('faite', i < index);
+    t.classList.toggle('courante', i === index);
+  });
+}
+
 function afficherDilemme() {
   const { partie } = etat;
   const d = partie.dilemmeCourant;
   const numero = partie.index + 1;
 
   $('#progression-texte').textContent = `${numero} / ${partie.total}`;
-  $('#progression-remplissage').style.width = `${((numero - 1) / partie.total) * 100}%`;
+  afficherVoie(partie.index, partie.total);
   $('#titre-dilemme').textContent = d.titre;
   $('#texte-dilemme').textContent = d.texte;
 

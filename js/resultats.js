@@ -8,89 +8,137 @@ function couleur(nom) {
   return getComputedStyle(document.documentElement).getPropertyValue(nom).trim();
 }
 
+/** Ajoute une opacité (0-1) à une couleur hexadécimale #rrggbb. */
+function transparence(hex, alpha) {
+  const a = Math.round(alpha * 255).toString(16).padStart(2, '0');
+  return hex + a;
+}
+
+const POLICE = '"Atkinson Hyperlegible Next", system-ui, sans-serif';
+const POLICE_LECTURE = '"Newsreader", Georgia, serif';
+
+/** Palette du thème, lue une fois dans le CSS. */
+function palette() {
+  return {
+    nuit: couleur('--nuit'),
+    texte: couleur('--texte'),
+    texte2: couleur('--texte-2'),
+    texte3: couleur('--texte-3'),
+    rail: couleur('--rail'),
+    ambre: couleur('--ambre'),
+  };
+}
+
 /** Plugin Chart.js : affiche la valeur de chaque point du radar. */
 const pluginValeurs = {
   id: 'valeursRadar',
   afterDatasetsDraw(chart) {
+    const opts = chart.options.plugins.valeursRadar;
     const { ctx } = chart;
     const meta = chart.getDatasetMeta(0);
     const valeurs = chart.data.datasets[0].data;
     const centre = { x: chart.scales.r.xCenter, y: chart.scales.r.yCenter };
     ctx.save();
-    ctx.font = `600 ${chart.options.plugins.valeursRadar.taille}px system-ui, sans-serif`;
+    ctx.font = `600 ${opts.taille}px ${POLICE_LECTURE}`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     meta.data.forEach((point, i) => {
-      // Décale l'étiquette vers l'extérieur pour ne pas masquer le point.
+      // Étiquette décalée vers l'extérieur, pour ne pas masquer le point.
       const dx = point.x - centre.x;
       const dy = point.y - centre.y;
       const dist = Math.hypot(dx, dy) || 1;
-      const decalage = chart.options.plugins.valeursRadar.taille * 1.2;
+      const decalage = opts.taille * 1.3;
       const x = point.x + (dx / dist) * decalage;
       const y = point.y + (dy / dist) * decalage;
       const texte = String(valeurs[i]);
-      const largeur = ctx.measureText(texte).width + 8;
-      ctx.fillStyle = chart.options.plugins.valeursRadar.fond;
+      const largeur = ctx.measureText(texte).width + opts.taille * 0.7;
+      const hauteur = opts.taille * 1.5;
+      ctx.fillStyle = opts.fond;
       ctx.beginPath();
-      const h = chart.options.plugins.valeursRadar.taille * 1.5;
-      ctx.roundRect(x - largeur / 2, y - h / 2, largeur, h, 4);
+      ctx.roundRect(x - largeur / 2, y - hauteur / 2, largeur, hauteur, 4);
       ctx.fill();
-      ctx.fillStyle = chart.options.plugins.valeursRadar.texte;
+      ctx.fillStyle = opts.texte;
       ctx.fillText(texte, x, y + 0.5);
     });
     ctx.restore();
   },
 };
 
-/** Dessine (ou redessine) le radar à 8 axes. */
-export function afficherRadar(canvas, axes, scores) {
-  if (radar) radar.destroy();
-  const accent = couleur('--accent');
-  const texte = couleur('--texte');
-  const grille = couleur('--bordure');
-  radar = new Chart(canvas, {
+/** Configuration commune du radar, à l'écran comme dans l'image exportée. */
+function configRadar(axes, scores, { echelle = 1, animation = true, infobulles = true } = {}) {
+  const p = palette();
+  const etroit = echelle === 1 && window.innerWidth < 480;
+  // Sur petit écran, les noms en plusieurs mots passent sur deux lignes.
+  const nomAxe = (nom) => {
+    if (!etroit || !nom.includes(' ')) return nom;
+    const mots = nom.split(' ');
+    const milieu = Math.ceil(mots.length / 2);
+    return [mots.slice(0, milieu).join(' '), mots.slice(milieu).join(' ')];
+  };
+  return {
     type: 'radar',
     data: {
-      labels: axes.map((a) => a.nom),
+      labels: axes.map((a) => nomAxe(a.nom)),
       datasets: [{
-        label: 'Votre profil',
         data: axes.map((a) => scores[a.id]),
-        backgroundColor: accent + '33',
-        borderColor: accent,
-        pointBackgroundColor: accent,
-        pointRadius: 4,
-        borderWidth: 2,
+        backgroundColor: transparence(p.ambre, 0.2),
+        borderColor: p.ambre,
+        borderWidth: 2 * echelle,
+        pointBackgroundColor: p.ambre,
+        pointBorderColor: p.nuit,
+        pointBorderWidth: 2 * echelle,
+        pointRadius: 4 * echelle,
+        pointHoverRadius: 6 * echelle,
       }],
     },
     options: {
-      responsive: true,
-      maintainAspectRatio: true,
-      aspectRatio: 1.25,
-      animation: { duration: 600 },
-      layout: { padding: 8 },
+      responsive: echelle === 1,
+      maintainAspectRatio: false,
+      animation: animation ? { duration: 900, easing: 'easeOutQuart' } : false,
+      layout: { padding: 4 * echelle },
       scales: {
         r: {
           min: 0,
           max: 100,
           ticks: { display: false, stepSize: 25 },
-          grid: { color: grille },
-          angleLines: { color: grille },
-          pointLabels: { color: texte, padding: 22, font: { size: window.innerWidth < 480 ? 11 : 13 } },
+          grid: { color: p.rail, lineWidth: echelle },
+          angleLines: { color: transparence(p.texte, 0.08), lineWidth: echelle },
+          pointLabels: {
+            color: p.texte2,
+            padding: (etroit ? 12 : 16) * echelle,
+            font: { family: POLICE, size: (etroit ? 11 : 14) * echelle },
+          },
         },
       },
       plugins: {
         legend: { display: false },
-        tooltip: {
+        tooltip: infobulles ? {
+          backgroundColor: '#1d2437',
+          borderColor: transparence(p.texte, 0.18),
+          borderWidth: 1,
+          titleColor: p.texte,
+          bodyColor: p.texte2,
+          titleFont: { family: POLICE, weight: '600', size: 14 },
+          bodyFont: { family: POLICE, size: 13 },
+          padding: 12,
+          displayColors: false,
           callbacks: {
-            title: (items) => axes[items[0].dataIndex].nom,
-            label: (item) => `${item.raw} / 100 — ${axes[item.dataIndex].description}`,
+            title: (items) => `${axes[items[0].dataIndex].nom} : ${items[0].raw}`,
+            label: (item) => axes[item.dataIndex].description,
           },
-        },
-        valeursRadar: { taille: 12, fond: couleur('--fond-carte'), texte },
+        } : { enabled: false },
+        valeursRadar: { taille: 14 * echelle, fond: p.nuit, texte: p.texte },
       },
     },
     plugins: [pluginValeurs],
-  });
+  };
+}
+
+/** Dessine (ou redessine) le radar à 8 axes. */
+export async function afficherRadar(canvas, axes, scores) {
+  if (radar) radar.destroy();
+  await document.fonts.ready;
+  radar = new Chart(canvas, configRadar(axes, scores));
   return radar;
 }
 
@@ -118,18 +166,16 @@ export function afficherJauge(conteneur, score, texte) {
   }
   conteneur.hidden = false;
   conteneur.querySelector('.jauge-valeur').textContent = `${score} %`;
-  conteneur.querySelector('.jauge-remplissage').style.width = `${score}%`;
-  const barre = conteneur.querySelector('.jauge');
-  barre.setAttribute('aria-valuenow', String(score));
+  conteneur.querySelector('.jauge-remplissage').style.transform = `scaleX(${score / 100})`;
+  conteneur.querySelector('.jauge').setAttribute('aria-valuenow', String(score));
   conteneur.querySelector('.jauge-texte').textContent = texte;
 }
 
 /** Découpe un texte en lignes tenant dans `largeur` pixels. */
 function decouperLignes(ctx, texte, largeur) {
-  const mots = texte.split(' ');
   const lignes = [];
   let ligne = '';
-  for (const mot of mots) {
+  for (const mot of texte.split(' ')) {
     const essai = ligne ? `${ligne} ${mot}` : mot;
     if (ctx.measureText(essai).width > largeur && ligne) {
       lignes.push(ligne);
@@ -143,91 +189,103 @@ function decouperLignes(ctx, texte, largeur) {
 }
 
 /**
- * Génère une image PNG (profil + radar + curseur + cohérence) et la télécharge.
- * Tout se fait dans le navigateur.
+ * Génère une image PNG (profil, radar, curseur, cohérence) et la télécharge.
+ * Tout se fait dans le navigateur, aux couleurs du jeu.
  */
-export function telechargerProfil({ titreJeu, profil, axes, scores, instinct, coherence }) {
+export async function telechargerProfil({ titreJeu, profil, axes, scores, instinct, coherence }) {
+  await document.fonts.ready;
+  const p = palette();
   const L = 1080;
-  const marge = 64;
-  const largeurTexte = L - 2 * marge;
+  const marge = 80;
+  const large = L - 2 * marge;
+  const tailleRadar = 880;
+  const hauteurRadar = 740; // le radar est limité en largeur par ses étiquettes
 
-  // Radar redessiné hors écran, en grand et sans animation, sur fond clair.
+  // Radar redessiné hors écran, sans animation.
   const toile = document.createElement('canvas');
-  toile.width = 900;
-  toile.height = 900;
-  const radarExport = new Chart(toile, {
-    type: 'radar',
-    data: {
-      labels: axes.map((a) => a.nom),
-      datasets: [{ data: axes.map((a) => scores[a.id]), backgroundColor: '#3a5ba033', borderColor: '#3a5ba0', pointBackgroundColor: '#3a5ba0', borderWidth: 3, pointRadius: 6 }],
-    },
-    options: {
-      responsive: false,
-      animation: false,
-      devicePixelRatio: 1,
-      scales: { r: { min: 0, max: 100, ticks: { display: false, stepSize: 25 }, grid: { color: '#cfd4dc' }, angleLines: { color: '#cfd4dc' }, pointLabels: { color: '#1d2330', padding: 40, font: { size: 26 } } } },
-      plugins: { legend: { display: false }, tooltip: { enabled: false }, valeursRadar: { taille: 24, fond: '#ffffff', texte: '#1d2330' } },
-    },
-    plugins: [pluginValeurs],
-  });
+  toile.width = tailleRadar;
+  toile.height = hauteurRadar;
+  const radarExport = new Chart(toile, configRadar(axes, scores, { echelle: 2, animation: false, infobulles: false }));
 
-  const ctx = document.createElement('canvas').getContext('2d');
-  ctx.font = '28px system-ui, sans-serif';
-  const lignesDescription = decouperLignes(ctx, profil.description, largeurTexte);
-  const hauteur = marge + 50 + 80 + lignesDescription.length * 40 + 40 + 900 + 40 + (instinct !== null ? 120 : 0) + (coherence !== null ? 90 : 0) + marge;
+  const mesure = document.createElement('canvas').getContext('2d');
+  mesure.font = `400 32px ${POLICE_LECTURE}`;
+  const lignes = decouperLignes(mesure, profil.description, large);
+
+  const hauteur = marge + 40 + 56 + 48 + 80 + 32 + lignes.length * 50 + 48 + hauteurRadar + 48
+    + (instinct !== null ? 130 : 0) + (coherence !== null ? 110 : 0) + marge;
 
   const image = document.createElement('canvas');
   image.width = L;
   image.height = hauteur;
   const c = image.getContext('2d');
-  c.fillStyle = '#f7f6f2';
+  c.fillStyle = p.nuit;
   c.fillRect(0, 0, L, hauteur);
-  c.fillStyle = '#1d2330';
   c.textBaseline = 'top';
 
   let y = marge;
-  c.font = '26px system-ui, sans-serif';
-  c.fillStyle = '#5a6272';
+  c.fillStyle = p.texte2;
+  c.font = `500 30px ${POLICE_LECTURE}`;
   c.fillText(titreJeu, marge, y);
-  y += 50;
-  c.font = 'bold 60px system-ui, sans-serif';
-  c.fillStyle = '#1d2330';
+  y += 40 + 56;
+
+  c.font = `400 28px ${POLICE}`;
+  c.fillText('Votre profil', marge, y);
+  y += 48;
+
+  c.fillStyle = p.texte;
+  c.font = `400 80px ${POLICE_LECTURE}`;
   c.fillText(profil.nom, marge, y);
-  y += 80;
-  c.font = '28px system-ui, sans-serif';
-  for (const ligne of lignesDescription) {
+  y += 80 + 32;
+
+  c.font = `400 32px ${POLICE_LECTURE}`;
+  for (const ligne of lignes) {
     c.fillText(ligne, marge, y);
-    y += 40;
+    y += 50;
   }
-  y += 40;
-  c.drawImage(toile, (L - 900) / 2, y);
-  y += 940;
+  y += 48;
+
+  c.drawImage(toile, (L - tailleRadar) / 2, y);
   radarExport.destroy();
+  y += hauteurRadar + 48;
+
+  const filet = (yy) => {
+    c.fillStyle = transparence(p.texte, 0.09);
+    c.fillRect(marge, yy, large, 2);
+  };
 
   if (instinct !== null) {
-    c.font = '26px system-ui, sans-serif';
-    c.fillStyle = '#1d2330';
+    filet(y);
+    y += 40;
+    c.font = `400 28px ${POLICE}`;
+    c.fillStyle = p.texte3;
+    c.textAlign = 'left';
     c.fillText('Instinctif', marge, y);
     c.textAlign = 'right';
     c.fillText('Réfléchi', L - marge, y);
     c.textAlign = 'left';
-    const yBarre = y + 50;
-    c.fillStyle = '#cfd4dc';
-    c.fillRect(marge, yBarre, largeurTexte, 8);
-    c.fillStyle = '#1d2330';
+    const yPiste = y + 62;
+    c.fillStyle = p.rail;
+    c.fillRect(marge, yPiste - 3, large, 6);
+    c.fillStyle = p.texte;
     c.beginPath();
-    c.arc(marge + (largeurTexte * instinct) / 100, yBarre + 4, 16, 0, Math.PI * 2);
+    c.arc(marge + 16 + ((large - 32) * instinct) / 100, yPiste, 16, 0, Math.PI * 2);
     c.fill();
-    y += 120;
+    y += 130;
   }
   if (coherence !== null) {
-    c.font = '26px system-ui, sans-serif';
-    c.fillStyle = '#1d2330';
-    c.fillText(`Cohérence : ${coherence} %`, marge, y);
-    c.fillStyle = '#cfd4dc';
-    c.fillRect(marge, y + 44, largeurTexte, 14);
-    c.fillStyle = '#3a5ba0';
-    c.fillRect(marge, y + 44, (largeurTexte * coherence) / 100, 14);
+    filet(y);
+    y += 40;
+    c.font = `600 28px ${POLICE}`;
+    c.fillStyle = p.texte;
+    c.fillText('Cohérence', marge, y);
+    c.textAlign = 'right';
+    c.font = `600 32px ${POLICE_LECTURE}`;
+    c.fillText(`${coherence} %`, L - marge, y - 2);
+    c.textAlign = 'left';
+    c.fillStyle = p.rail;
+    c.fillRect(marge, y + 56, large, 6);
+    c.fillStyle = p.texte;
+    c.fillRect(marge, y + 56, (large * coherence) / 100, 6);
   }
 
   image.toBlob((blob) => {

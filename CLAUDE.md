@@ -29,6 +29,7 @@ Une partie dure **10 à 15 minutes**, avec 12 à 15 dilemmes.
 
 - **HTML / CSS / JavaScript vanilla**, sans framework ni étape de build. Le jeu doit fonctionner en ouvrant `index.html` via un petit serveur local (voir section 10).
 - **Chart.js** pour le radar. Copie la bibliothèque en local dans `lib/` (pas de CDN), pour que le jeu fonctionne hors ligne.
+- **Identité visuelle « poste de nuit »** : fond bleu nuit, texte ivoire, un seul accent ambre (action principale, position sur la voie, radar). Polices hébergées en local dans `fonts/` : Newsreader pour les titres, les textes de lecture et les chiffres ; Atkinson Hyperlegible Next pour l'interface. Les couleurs sont des variables CSS dans `css/style.css`.
 - **Aucune donnée envoyée à un serveur** dans cette version (voir section 8).
 - **Responsive** : le jeu doit être confortable sur mobile comme sur ordinateur.
 - Code et commentaires **en français** pour les noms métier (axes, dilemmes, profils) ; noms de variables techniques en anglais acceptés.
@@ -56,6 +57,7 @@ Une partie dure **10 à 15 minutes**, avec 12 à 15 dilemmes.
 │   └── textes.json      # textes d'interprétation par axe et par seuil
 ├── lib/
 │   └── chart.umd.min.js
+├── fonts/               # polices locales (Newsreader, Atkinson Hyperlegible Next) et leurs licences OFL
 └── CLAUDE.md
 ```
 
@@ -251,9 +253,16 @@ python -m http.server 8000
 puis ouvrir `http://localhost:8000`.
 
 ### Mise en ligne
-Hébergement prévu sur un **Raspberry Pi 4** personnel (IP fixe, accès SSH depuis un PC Windows). Le jeu est un site **100 % statique** : il suffit de copier les fichiers dans le dossier servi par le serveur web. Avant de proposer une procédure de déploiement, **demander quel serveur web est installé** (Apache, Nginx…) et le chemin du dossier publié.
+Le jeu est en ligne sur **https://trolley.chpraph.fr**, hébergé sur un serveur géré avec **Plesk**. Le site est **100 % statique** : aucun langage serveur ni base de données.
 
-Ne pas copier `CLAUDE.md` ni `outils/` en production.
+Déploiement par l'**extension Git de Plesk** :
+- dépôt : `https://github.com/Raphflx/trolley-problem.git` (public, sans identifiants) ;
+- branche déployée : **`main`** (le travail passe par des pull requests fusionnées dans `main`) ;
+- mode de déploiement : **automatique**, vers le dossier racine du site ;
+- mise à jour : webhook GitHub vers Plesk, ou bouton « Récupérer maintenant » dans Plesk ;
+- action de déploiement supplémentaire : `rm -rf CLAUDE.md outils tests`.
+
+Ne pas publier `CLAUDE.md`, `outils/` ni `tests/` en production. Si une modification ajoute un fichier ou un dossier réservé au développement, l'ajouter à l'action de déploiement ci-dessus.
 
 ---
 

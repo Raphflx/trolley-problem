@@ -68,7 +68,7 @@ node --test
 
 ## Mise en ligne
 
-Le jeu est un site 100 % statique : il suffit de copier les fichiers dans le dossier publié par le serveur web. Ne copiez pas `CLAUDE.md` ni les dossiers `outils/` et `tests/` en production.
+Le jeu est en ligne sur [trolley.chpraph.fr](https://trolley.chpraph.fr). C'est un site 100 % statique, déployé depuis la branche `main` grâce à l'extension Git de Plesk. Les fichiers `CLAUDE.md`, `outils/` et `tests/` ne sont pas publiés : ils sont supprimés par une action de déploiement (`rm -rf CLAUDE.md outils tests`).
 
 ## Évolutions prévues
 
