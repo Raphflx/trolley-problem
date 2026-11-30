@@ -29,6 +29,7 @@ Une partie dure **10 à 15 minutes**, avec 12 à 15 dilemmes.
 
 - **HTML / CSS / JavaScript vanilla**, sans framework ni étape de build. Le jeu doit fonctionner en ouvrant `index.html` via un petit serveur local (voir section 10).
 - **Chart.js** pour le radar. Copie la bibliothèque en local dans `lib/` (pas de CDN), pour que le jeu fonctionne hors ligne.
+- **Identité visuelle « poste de nuit »** : fond bleu nuit, texte ivoire, un seul accent ambre (action principale, position sur la voie, radar). Polices hébergées en local dans `fonts/` : Newsreader pour les titres, les textes de lecture et les chiffres ; Atkinson Hyperlegible Next pour l'interface. Les couleurs sont des variables CSS dans `css/style.css`.
 - **Aucune donnée envoyée à un serveur** dans cette version (voir section 8).
 - **Responsive** : le jeu doit être confortable sur mobile comme sur ordinateur.
 - Code et commentaires **en français** pour les noms métier (axes, dilemmes, profils) ; noms de variables techniques en anglais acceptés.
@@ -56,6 +57,7 @@ Une partie dure **10 à 15 minutes**, avec 12 à 15 dilemmes.
 │   └── textes.json      # textes d'interprétation par axe et par seuil
 ├── lib/
 │   └── chart.umd.min.js
+├── fonts/               # polices locales (Newsreader, Atkinson Hyperlegible Next) et leurs licences OFL
 └── CLAUDE.md
 ```
 
