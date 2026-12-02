@@ -95,11 +95,23 @@ code {
   margin: 0 auto;
   padding: 24px 32px 0;
 }
-.marque {
-  font-family: var(--police-lecture);
-  font-size: 1.125rem;
-  font-weight: 500;
+/* Lien de retour vers le site principal */
+.retour {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  margin-left: -8px;
+  padding: 0 12px 0 8px;
+  border-radius: var(--rayon-ctrl);
   color: var(--texte-2);
+  font-size: 0.9375rem;
+  text-decoration: none;
+  transition: color 150ms var(--courbe), background-color 150ms var(--courbe);
+}
+.retour:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
 }
 
 main {
@@ -490,6 +502,7 @@ select:focus-visible {
   .bouton-principal:hover:not(:disabled) { background: var(--ambre-survol); }
   .bouton-secondaire:hover:not(:disabled) { background: var(--relief-survol); border-color: var(--filet-fort); }
   .champ select:hover { border-color: var(--texte-3); }
+  .retour:hover { color: var(--texte); background: var(--surface); }
   .bouton-option:hover:not(:disabled) {
     background: var(--relief);
     border-color: var(--texte-3);
@@ -511,7 +524,7 @@ select:focus-visible {
 }
 
 @media (max-width: 480px) {
-  .entete { padding: 20px 20px 0; }
+  .entete { padding: 16px 20px 0; }
   main { padding: 0 20px 64px; }
   .colonne { padding-top: 40px; }
   .titre-page { font-size: 1.875rem; }
