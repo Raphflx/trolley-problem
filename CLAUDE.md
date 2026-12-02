@@ -58,6 +58,7 @@ Une partie dure **10 à 15 minutes**, avec 12 à 15 dilemmes.
 ├── lib/
 │   └── chart.umd.min.js
 ├── fonts/               # polices locales (Newsreader, Atkinson Hyperlegible Next) et leurs licences OFL
+├── .htaccess            # cache : HTML, CSS, JS et JSON revalidés à chaque visite (Apache)
 └── CLAUDE.md
 ```
 
@@ -261,6 +262,8 @@ Déploiement par l'**extension Git de Plesk** :
 - mode de déploiement : **automatique**, vers le dossier racine du site ;
 - mise à jour : webhook GitHub vers Plesk, ou bouton « Récupérer maintenant » dans Plesk ;
 - action de déploiement supplémentaire : `rm -rf CLAUDE.md outils tests`.
+
+Le fichier `.htaccess` doit être publié : il évite qu'un navigateur mélange une nouvelle page avec d'anciens CSS ou JS après une mise à jour.
 
 Ne pas publier `CLAUDE.md`, `outils/` ni `tests/` en production. Si une modification ajoute un fichier ou un dossier réservé au développement, l'ajouter à l'action de déploiement ci-dessus.
 

@@ -128,6 +128,16 @@ function partieEnCours() {
 function brancherConfirmationSortie() {
   const dialogue = $('#confirmation-sortie');
   let destination = null;
+  let sortieConfirmee = false;
+
+  // Bouton Retour du navigateur, fermeture de l'onglet, rechargement :
+  // le navigateur affiche son propre avertissement (texte non personnalisable).
+  window.addEventListener('beforeunload', (e) => {
+    if (sortieConfirmee || !partieEnCours()) return;
+    e.preventDefault();
+    e.returnValue = '';
+  });
+
   $('.retour').addEventListener('click', (e) => {
     if (!partieEnCours() || typeof dialogue.showModal !== 'function') return;
     e.preventDefault();
@@ -141,6 +151,7 @@ function brancherConfirmationSortie() {
   // Fermeture par un bouton ou par Échap (Échap = continuer la partie).
   dialogue.addEventListener('close', () => {
     if (dialogue.returnValue === 'quitter' && destination) {
+      sortieConfirmee = true; // déjà confirmé : pas de second avertissement
       window.location.href = destination;
     } else {
       reprendre();
