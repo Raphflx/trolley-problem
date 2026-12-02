@@ -1,0 +1,54 @@
+<svg class="il il-traitement" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" role="img" aria-label="Vue de dessus d'un dispensaire : dix lits, un patient dans chacun. Deux flacons sur la table. Le premier est relié à coup sûr à quatre lits. Le second, en pointillés, à huit lits, mais sans certitude.">
+  <style>
+    .il-traitement .sol { fill: #151b2b; }
+    .il-traitement .mur { fill: none; stroke: #8c94a8; stroke-width: 4; stroke-linecap: square; }
+    .il-traitement .lit { fill: #1d2437; stroke: #3a4357; stroke-width: 1.2; }
+    .il-traitement .personne .epaules { fill: #6b7489; }
+    .il-traitement .personne .tete { fill: #ece8df; }
+    .il-traitement .table { fill: #1d2437; stroke: #3a4357; }
+    .il-traitement .flacon { fill: #1d2437; stroke: #e9a845; stroke-width: 2; }
+    .il-traitement .ambre { fill: #e9a845; }
+    .il-traitement .sur { fill: none; stroke: #e9a845; stroke-width: 1.2; stroke-opacity: 0.6; }
+    .il-traitement .incertain { fill: none; stroke: #e9a845; stroke-width: 1.2; stroke-dasharray: 2 5; }
+    /* Le second traitement : une chance sur deux, les liens vacillent. */
+    .il-traitement .incertain { animation: traitement-doute 3s ease-in-out infinite alternate; }
+    @keyframes traitement-doute { from { stroke-opacity: 0.7; } to { stroke-opacity: 0.15; } }
+    @media (prefers-reduced-motion: reduce) { .il-traitement .incertain { animation: none; stroke-opacity: 0.45; } }
+  </style>
+  <defs>
+    <g id="tr-lit">
+      <rect fill="#1d2437" stroke="#3a4357" stroke-width="1.2" x="-20" y="-34" width="40" height="68" rx="4"/>
+      <g class="personne" transform="translate(0 -18)">
+        <rect fill="#6b7489" x="-11" y="-4.5" width="22" height="9" rx="4.5"/>
+        <circle fill="#ece8df" r="5"/>
+      </g>
+    </g>
+  </defs>
+
+  <rect class="sol" x="40" y="16" width="560" height="248"/>
+  <path class="mur" d="M40 16 H600 V264 H40 Z"/>
+
+  <!-- Les liens : le traitement éprouvé (4 lits, trait plein) -->
+  <path class="sur" d="M262 180 Q262 147 96 114 M262 180 Q262 147 186 114 M262 180 Q262 147 276 114 M252 196 Q160 196 118 216"/>
+  <!-- Le nouveau traitement (8 lits, pointillés) -->
+  <path class="incertain" d="M378 180 Q378 147 96 114 M378 180 Q378 147 186 114 M378 180 Q378 147 276 114 M378 180 Q378 147 366 114 M378 180 Q378 147 456 114 M378 180 Q378 147 546 114 M388 196 Q420 196 434 216 M388 200 Q500 230 524 230"/>
+
+  <!-- Dix lits : six en haut, quatre en bas -->
+  <use href="#tr-lit" x="96" y="76"/>
+  <use href="#tr-lit" x="186" y="76"/>
+  <use href="#tr-lit" x="276" y="76"/>
+  <use href="#tr-lit" x="366" y="76"/>
+  <use href="#tr-lit" x="456" y="76"/>
+  <use href="#tr-lit" x="546" y="76"/>
+  <use href="#tr-lit" x="96" y="216"/>
+  <use href="#tr-lit" x="186" y="216"/>
+  <use href="#tr-lit" x="456" y="216"/>
+  <use href="#tr-lit" x="546" y="216"/>
+
+  <!-- La table et les deux flacons -->
+  <rect class="table" x="236" y="176" width="168" height="40" rx="4"/>
+  <rect class="flacon" x="252" y="184" width="20" height="24" rx="4"/>
+  <rect class="ambre" x="257" y="180" width="10" height="5" rx="1"/>
+  <rect class="flacon" x="368" y="184" width="20" height="24" rx="4"/>
+  <rect class="ambre" x="373" y="180" width="10" height="5" rx="1"/>
+</svg>

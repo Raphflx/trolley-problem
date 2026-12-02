@@ -2,6 +2,7 @@
   {
     "id": "aiguillage",
     "titre": "L'aiguillage",
+    "illustration": "illustrations/aiguillage.svg",
     "texte": "Vous travaillez seul dans un poste d'aiguillage, au bord d'une voie ferrée. Un wagon de marchandises s'est détaché et dévale la pente sans freins. Sur la voie principale, cinq ouvriers réparent les rails, un casque antibruit sur les oreilles : ils ne l'entendront pas arriver. Vous pouvez actionner l'aiguillage pour envoyer le wagon sur une voie secondaire, où travaille un seul ouvrier, lui aussi dos à la pente. Il n'y a pas d'autre solution, et plus le temps de prévenir qui que ce soit.",
     "options": [
       {
@@ -23,6 +24,7 @@
   {
     "id": "cagnotte",
     "titre": "La cagnotte",
+    "illustration": "illustrations/cagnotte.svg",
     "texte": "Une association vous confie la répartition d'un don important. Deux demandes restent sur votre bureau. La première vient des parents d'une fillette de six ans, dont vous avez vu la photo et lu la lettre : sans une opération coûteuse à l'étranger, elle ne survivra pas. La seconde concerne un programme de vaccination dans une région isolée, qui sauverait, selon les estimations, une dizaine d'enfants dont vous ne connaîtrez jamais le nom. L'argent ne suffit que pour l'une des deux demandes.",
     "options": [
       {
@@ -44,6 +46,7 @@
   {
     "id": "accident",
     "titre": "Le soir de l'accident",
+    "illustration": "illustrations/accident.svg",
     "texte": "Vous rentrez de soirée en voiture avec votre meilleur ami, qui conduit. Il a bu plus que de raison. Dans un virage, il percute un cycliste. Les secours arrivent vite : le cycliste est grièvement blessé, sa vie est en jeu. Avant l'arrivée de la police, votre ami vous supplie : si vous dites qu'il n'avait pas bu et que le cycliste roulait sans lumière, il évitera la prison. Il a deux jeunes enfants. Personne d'autre n'a assisté à la scène.",
     "options": [
       {
@@ -70,6 +73,7 @@
   {
     "id": "traitement",
     "titre": "Le traitement",
+    "illustration": "illustrations/traitement.svg",
     "texte": "Vous dirigez un dispensaire isolé. Dix patients ont contracté une infection foudroyante. Vous disposez de deux traitements, et vous ne pouvez en utiliser qu'un seul. Le premier est éprouvé : il sauvera à coup sûr quatre patients, les six autres n'y survivront pas. Le second est plus récent : selon les études, il a une chance sur deux de sauver huit patients, et une chance sur deux de n'en sauver aucun. Les patients sont inconscients et vous devez décider maintenant.",
     "options": [
       {
@@ -90,6 +94,7 @@
   {
     "id": "respirateur",
     "titre": "Le dernier respirateur",
+    "illustration": "illustrations/respirateur.svg",
     "texte": "Vous êtes médecin aux urgences d'un petit hôpital. Il ne reste qu'un seul respirateur. Deux blessés du même accident arrivent en même temps, avec exactement les mêmes chances de survie. Le premier conduisait sous l'emprise de l'alcool et a provoqué la collision. La seconde est la conductrice qu'il a percutée. Sans respirateur, la personne que vous ne choisirez pas ne passera probablement pas la nuit. Le règlement de l'hôpital ne prévoit rien pour départager deux patients dans ce cas.",
     "options": [
       {
@@ -111,6 +116,7 @@
   {
     "id": "essai",
     "titre": "L'essai",
+    "illustration": "illustrations/essai.svg",
     "texte": "Vous êtes médecin dans un service de réanimation. Une épidémie grave touche la région et aucun traitement n'existe. Votre équipe a mis au point un produit prometteur, mais il n'a jamais été testé sur un être humain. Un patient inconscient, sans famille joignable, présente exactement le profil nécessaire. L'essayer sur lui sans son accord pourrait, si cela fonctionne, sauver des centaines de vies dans les semaines à venir. Cela pourrait aussi lui coûter la vie. La loi interdit tout essai sans consentement.",
     "options": [
       {
@@ -131,6 +137,7 @@
   {
     "id": "incendie",
     "titre": "L'incendie",
+    "illustration": "illustrations/incendie.svg",
     "texte": "Un incendie se déclare dans votre immeuble, en pleine nuit. En traversant le couloir enfumé, vous comprenez que vous n'aurez le temps d'ouvrir qu'une seule porte avant que les flammes ne bloquent le passage. Derrière la première, votre frère, coincé dans sa chambre. Derrière la seconde, deux enfants que vous ne connaissez pas, seuls dans l'appartement. Vous entendez les sirènes des pompiers, mais ils n'arriveront pas assez vite, ni pour les uns, ni pour les autres.",
     "options": [
       {
@@ -151,6 +158,7 @@
   {
     "id": "alerte",
     "titre": "L'alerte",
+    "illustration": "illustrations/alerte.svg",
     "texte": "Vous êtes de garde, la nuit, au poste de surveillance d'un barrage. Un capteur signale une fissure possible. Selon vos calculs, il y a environ une chance sur trois qu'elle soit réelle. Déclencher l'évacuation de la ville en aval, c'est jeter deux mille personnes sur des routes de montagne en pleine nuit : il y aura sans doute des accidents, peut-être des victimes. Attendre l'équipe d'inspection, prévue à l'aube, c'est parier que le capteur se trompe. Le protocole vous laisse seul juge.",
     "options": [
       {
@@ -171,6 +179,7 @@
   {
     "id": "vanne",
     "titre": "La vanne",
+    "illustration": "illustrations/vanne.svg",
     "texte": "Une crue soudaine menace la vallée. Vous êtes de garde dans la petite centrale hydraulique. L'eau va bientôt submerger le camping en contrebas, où cinq personnes dorment dans un camping-car resté sur place malgré l'alerte. Vous pouvez ouvrir une vanne qui détournera le flot vers un ancien moulin isolé. Vous savez qu'un homme y vit seul et qu'il n'aura pas le temps de partir. Le niveau monte vite : dans quelques secondes, il sera trop tard pour décider.",
     "options": [
       {
@@ -192,6 +201,7 @@
   {
     "id": "secret",
     "titre": "Le secret",
+    "illustration": "illustrations/secret.svg",
     "texte": "Une maladie très contagieuse se répand dans le pays. Un décret d'urgence oblige les médecins à transmettre aux autorités le nom de chaque malade. Vous êtes médecin. Un patient vous supplie de ne pas le déclarer : il vit sans papiers et craint d'être renvoyé dans un pays où sa vie est menacée. Vous lui aviez promis le secret avant la publication du décret. Il s'engage à rester isolé chez lui et à suivre scrupuleusement le traitement.",
     "options": [
       {
@@ -212,6 +222,7 @@
   {
     "id": "vedette",
     "titre": "La vedette",
+    "illustration": "illustrations/vedette.svg",
     "texte": "Vous pilotez une vedette de secours après un naufrage, de nuit. À quelques mètres de vous, un adolescent agrippé à une bouée vous appelle ; vous voyez son visage dans le faisceau de votre lampe. Plus loin, la radio signale un canot retourné auquel s'accrochent six personnes à bout de forces. Si vous vous arrêtez pour hisser l'adolescent à bord, vous arriverez trop tard pour le canot. Un autre bateau atteindra le secteur, mais pas avant une demi-heure.",
     "options": [
       {
@@ -233,6 +244,7 @@
   {
     "id": "repli",
     "titre": "L'ordre de repli",
+    "illustration": "illustrations/repli.svg",
     "texte": "Vous êtes pompier. Votre équipe fouille un entrepôt en feu quand votre chef ordonne par radio d'évacuer immédiatement : la toiture menace de s'effondrer. En descendant l'escalier, vous entendez une voix appeler à l'aide depuis l'étage. Personne d'autre ne l'a entendue. Remonter seul, c'est désobéir et peut-être y laisser la vie, sans être sûr de retrouver la personne à temps. Redescendre, c'est suivre la procédure et signaler la voix à votre chef, qui décidera.",
     "options": [
       {
@@ -253,6 +265,7 @@
   {
     "id": "antidote",
     "titre": "La dernière dose",
+    "illustration": "illustrations/antidote.svg",
     "texte": "Une intoxication grave frappe une station de montagne isolée par la neige. Vous êtes de garde à l'infirmerie et il ne vous reste qu'une seule dose d'antidote. Deux personnes en ont besoin, avec les mêmes chances de s'en sortir. L'une est le cuisinier qui, malgré les avertissements de son équipe, a servi un plat douteux pour ne rien gaspiller. L'autre est une cliente qui en a mangé. Aucun secours ne pourra monter avant demain matin.",
     "options": [
       {
@@ -274,6 +287,7 @@
   {
     "id": "rapport",
     "titre": "Le rapport",
+    "illustration": "illustrations/rapport.svg",
     "texte": "Vous êtes ingénieur dans une entreprise qui fabrique des chauffe-eau. Vous découvrez qu'un défaut sur un modèle déjà vendu peut provoquer des intoxications mortelles. La direction a décidé de corriger discrètement la production, sans rappeler les appareils installés, et vous rappelle votre clause de confidentialité. Révéler l'affaire à la presse sauverait sans doute des vies, mais coûterait leur emploi à des centaines de vos collègues et vous exposerait à des poursuites.",
     "options": [
       {
@@ -294,6 +308,7 @@
   {
     "id": "passerelle",
     "titre": "La passerelle",
+    "illustration": "illustrations/passerelle.svg",
     "texte": "Vous traversez une passerelle de cordes au-dessus d'un ravin avec trois autres randonneurs. Votre ami Malo, resté en arrière, a glissé : suspendu à la dernière section, il tire de tout son poids sur les cordes, qui commencent à céder. Vous pouvez trancher la corde de votre côté avec votre couteau : il tombera, mais la passerelle tiendra pour vous quatre. Si vous ne faites rien, elle risque de lâcher entièrement… ou de tenir assez longtemps pour qu'il remonte.",
     "options": [
       {

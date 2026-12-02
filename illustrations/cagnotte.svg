@@ -1,0 +1,61 @@
+<svg class="il il-cagnotte" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" role="img" aria-label="Vue de dessus d'un bureau, sous une lampe : à gauche, la lettre et la photo d'une fillette. À droite, la carte d'une région isolée, avec une dizaine de points. Au centre, le chèque du don, qui ne peut aller qu'à l'une des deux demandes.">
+  <style>
+    .il-cagnotte .bureau { fill: #151b2b; stroke: #3a4357; stroke-width: 1.5; }
+    .il-cagnotte .feuille { fill: #1d2437; stroke: #ece8df; stroke-width: 1.5; }
+    .il-cagnotte .ligne { stroke: #858da0; stroke-width: 1.5; stroke-linecap: round; }
+    .il-cagnotte .photo { fill: #252d43; stroke: #aab0bf; stroke-width: 1.2; }
+    .il-cagnotte .portrait { fill: #ece8df; }
+    .il-cagnotte .portrait-epaules { fill: #6b7489; }
+    .il-cagnotte .relief { fill: none; stroke: #3a4357; stroke-width: 1.2; }
+    .il-cagnotte .route { fill: none; stroke: #858da0; stroke-width: 1.2; stroke-dasharray: 3 4; }
+    .il-cagnotte .point { fill: #ece8df; }
+    .il-cagnotte .cheque { fill: #1d2437; stroke: #e9a845; stroke-width: 2; }
+    .il-cagnotte .ambre-trait { stroke: #e9a845; stroke-width: 1.5; stroke-linecap: round; stroke-opacity: 0.7; }
+    .il-cagnotte .lumiere { fill: url(#ca-lumiere); }
+    /* La lampe s'allume doucement sur les deux dossiers. */
+    .il-cagnotte .lumiere { animation: cagnotte-lampe 3s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @keyframes cagnotte-lampe { from { opacity: 0; } to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .il-cagnotte .lumiere { animation: none; } }
+  </style>
+  <defs>
+    <radialGradient id="ca-lumiere" cx="320" cy="120" r="300" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ece8df" stop-opacity="0.07"/>
+      <stop offset="1" stop-color="#ece8df" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect class="bureau" x="40" y="18" width="560" height="244" rx="6"/>
+  <rect class="lumiere" x="40" y="18" width="560" height="244" rx="6"/>
+
+  <!-- À gauche : la lettre et la photo de la fillette -->
+  <g transform="rotate(-4 170 140)">
+    <rect class="feuille" x="96" y="46" width="148" height="190" rx="2"/>
+    <rect class="photo" x="112" y="62" width="56" height="68" rx="2"/>
+    <rect class="portrait-epaules" x="122" y="108" width="36" height="22" rx="10"/>
+    <circle class="portrait" cx="140" cy="94" r="12"/>
+    <path class="ligne" d="M182 70 H228 M182 84 H222 M182 98 H228 M182 112 H214 M112 148 H228 M112 162 H222 M112 176 H228 M112 190 H200 M112 204 H226"/>
+  </g>
+
+  <!-- À droite : la carte de la région, une dizaine de villages -->
+  <g transform="rotate(3 470 140)">
+    <rect class="feuille" x="392" y="46" width="160" height="190" rx="2"/>
+    <path class="relief" d="M404 100 C430 80 460 110 486 92 S530 70 540 86 M404 150 C424 132 456 160 484 140 S526 120 540 134 M404 200 C434 184 470 210 500 192 S532 176 540 186"/>
+    <path class="route" d="M410 224 C440 200 448 170 470 158 S500 120 520 104 S530 74 540 66"/>
+    <circle class="point" cx="430" cy="196" r="3.5"/>
+    <circle class="point" cx="446" cy="178" r="3.5"/>
+    <circle class="point" cx="462" cy="208" r="3.5"/>
+    <circle class="point" cx="470" cy="150" r="3.5"/>
+    <circle class="point" cx="488" cy="170" r="3.5"/>
+    <circle class="point" cx="494" cy="126" r="3.5"/>
+    <circle class="point" cx="512" cy="146" r="3.5"/>
+    <circle class="point" cx="518" cy="102" r="3.5"/>
+    <circle class="point" cx="530" cy="122" r="3.5"/>
+    <circle class="point" cx="536" cy="76" r="3.5"/>
+  </g>
+
+  <!-- Au centre : le chèque, pour l'une des deux demandes seulement -->
+  <g transform="rotate(-2 320 150)">
+    <rect class="cheque" x="276" y="124" width="88" height="44" rx="3"/>
+    <path class="ambre-trait" d="M286 138 H330 M286 152 H316 M338 156 H354"/>
+  </g>
+</svg>

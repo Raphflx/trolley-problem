@@ -1,0 +1,80 @@
+<svg class="il il-aiguillage" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" role="img" aria-label="Vue de dessus : un wagon lancé vers un aiguillage. Sur la voie principale, cinq ouvriers. Sur la voie secondaire, un seul. Le levier est à côté de vous.">
+  <style>
+    .il-aiguillage .traverses { stroke: #252d43; }
+    .il-aiguillage .rails { fill: #8c94a8; }
+    .il-aiguillage .ouvrier .epaules { fill: #6b7489; }
+    .il-aiguillage .ouvrier .tete { fill: #ece8df; }
+    .il-aiguillage .wagon-caisse { fill: #1d2437; stroke: #ece8df; stroke-width: 1.5; }
+    .il-aiguillage .wagon-lattes { stroke: #858da0; stroke-width: 1; }
+    .il-aiguillage .vitesse { stroke: #858da0; stroke-width: 1.5; stroke-linecap: round; }
+    .il-aiguillage .levier-socle { fill: #1d2437; stroke: #3a4357; }
+    .il-aiguillage .levier-tige { stroke: #ece8df; stroke-width: 3; stroke-linecap: round; }
+    .il-aiguillage .ambre { fill: #e9a845; }
+    .il-aiguillage .vous .epaules { fill: #aab0bf; }
+    .il-aiguillage .vous .tete { fill: #ece8df; }
+    .il-aiguillage .vous-anneau { fill: none; stroke: #ece8df; stroke-opacity: 0.35; }
+    /* Le wagon avance lentement vers l'aiguillage, une seule fois. */
+    .il-aiguillage .wagon { animation: aiguillage-approche 16s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes aiguillage-approche { from { transform: translateX(0); } to { transform: translateX(70px); } }
+    @media (prefers-reduced-motion: reduce) { .il-aiguillage .wagon { animation: none; } }
+  </style>
+  <defs>
+    <mask id="ai-rails" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="280">
+      <g fill="none">
+        <path d="M-20 196 H660" stroke="#fff" stroke-width="20"/>
+        <path d="M250 196 C330 196 370 86 450 86 H660" stroke="#fff" stroke-width="20"/>
+        <path d="M-20 196 H660" stroke="#000" stroke-width="15"/>
+        <path d="M250 196 C330 196 370 86 450 86 H660" stroke="#000" stroke-width="15"/>
+      </g>
+    </mask>
+    <linearGradient id="ai-fondu" x1="0" x2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="0.12" stop-color="#fff"/>
+      <stop offset="0.9" stop-color="#fff"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="ai-bords" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="280">
+      <rect width="640" height="280" fill="url(#ai-fondu)"/>
+    </mask>
+    <g id="ai-ouvrier" class="ouvrier">
+      <rect fill="#6b7489" x="-12" y="-5" width="24" height="10" rx="5"/>
+      <circle fill="#ece8df" r="5.5"/>
+    </g>
+  </defs>
+
+  <g mask="url(#ai-bords)">
+    <g fill="none" class="traverses" stroke-width="34" stroke-dasharray="4 12">
+      <path d="M-20 196 H660"/>
+      <path d="M262 196 C330 196 370 86 450 86 H660"/>
+    </g>
+    <rect class="rails" width="640" height="280" mask="url(#ai-rails)"/>
+
+    <!-- Cinq ouvriers sur la voie principale -->
+    <use href="#ai-ouvrier" x="470" y="196"/>
+    <use href="#ai-ouvrier" x="500" y="191"/>
+    <use href="#ai-ouvrier" x="530" y="198"/>
+    <use href="#ai-ouvrier" x="560" y="193"/>
+    <use href="#ai-ouvrier" x="590" y="197"/>
+    <!-- Un ouvrier sur la voie secondaire -->
+    <use href="#ai-ouvrier" x="560" y="86"/>
+  </g>
+
+  <!-- Le wagon -->
+  <g class="wagon">
+    <line class="vitesse" x1="20" y1="184" x2="44" y2="184"/>
+    <line class="vitesse" x1="12" y1="196" x2="44" y2="196"/>
+    <line class="vitesse" x1="24" y1="208" x2="44" y2="208"/>
+    <rect class="wagon-caisse" x="52" y="178" width="84" height="36" rx="3"/>
+    <path class="wagon-lattes" d="M73 178 V214 M94 178 V214 M115 178 V214"/>
+  </g>
+
+  <!-- Le levier et vous -->
+  <rect class="levier-socle" x="234" y="234" width="32" height="14" rx="3"/>
+  <line class="levier-tige" x1="250" y1="241" x2="262" y2="220"/>
+  <circle class="ambre" cx="263" cy="218" r="6"/>
+  <g class="vous" transform="translate(212 244)">
+    <circle class="vous-anneau" r="16"/>
+    <rect class="epaules" x="-12" y="-5" width="24" height="10" rx="5"/>
+    <circle class="tete" r="5.5"/>
+  </g>
+</svg>

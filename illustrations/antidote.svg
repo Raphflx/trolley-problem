@@ -1,0 +1,71 @@
+<svg class="il il-antidote" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" role="img" aria-label="Vue de dessus d'une infirmerie de montagne : deux lits côte à côte, une personne malade dans chacun. Entre les deux, une seule dose d'antidote. Dehors, la neige tombe.">
+  <style>
+    .il-antidote .sol { fill: #151b2b; }
+    .il-antidote .mur { fill: none; stroke: #8c94a8; stroke-width: 4; stroke-linecap: square; }
+    .il-antidote .lit { fill: #1d2437; stroke: #ece8df; stroke-width: 1.5; }
+    .il-antidote .drap { fill: #252d43; }
+    .il-antidote .oreiller { fill: #252d43; stroke: #3a4357; }
+    .il-antidote .personne .epaules { fill: #6b7489; }
+    .il-antidote .personne .tete { fill: #ece8df; }
+    .il-antidote .table { fill: #1d2437; stroke: #3a4357; }
+    .il-antidote .fiole { fill: none; stroke: #e9a845; stroke-width: 2; }
+    .il-antidote .ambre { fill: #e9a845; }
+    .il-antidote .fenetre { fill: #0d1220; stroke: #8c94a8; stroke-width: 2; }
+    .il-antidote .neige { fill: #ece8df; fill-opacity: 0.7; }
+    .il-antidote .vous-anneau { fill: none; stroke: #ece8df; stroke-opacity: 0.35; }
+    .il-antidote .vous .epaules { fill: #aab0bf; }
+    .il-antidote .vous .tete { fill: #ece8df; }
+    /* La neige tombe derrière la fenêtre : personne ne montera avant demain. */
+    .il-antidote .flocons { animation: antidote-neige 6s linear infinite; }
+    @keyframes antidote-neige { from { transform: translateY(-24px); } to { transform: translateY(0); } }
+    @media (prefers-reduced-motion: reduce) { .il-antidote .flocons { animation: none; } }
+  </style>
+  <defs>
+    <g id="an-personne" class="personne">
+      <rect fill="#6b7489" x="-12" y="-5" width="24" height="10" rx="5"/>
+      <circle fill="#ece8df" r="5.5"/>
+    </g>
+    <clipPath id="an-vitre"><rect x="272" y="2" width="96" height="16"/></clipPath>
+    <g id="an-flocons">
+      <circle cx="8" cy="4" r="1.4"/><circle cx="26" cy="14" r="1.2"/><circle cx="44" cy="6" r="1.5"/>
+      <circle cx="62" cy="18" r="1.2"/><circle cx="80" cy="8" r="1.4"/><circle cx="16" cy="22" r="1.1"/>
+      <circle cx="52" cy="26" r="1.3"/><circle cx="88" cy="24" r="1.2"/>
+    </g>
+  </defs>
+
+  <rect class="sol" x="60" y="20" width="520" height="240"/>
+  <path class="mur" d="M60 20 H272 M368 20 H580 V260 M60 20 V260"/>
+  <!-- La fenêtre et la neige -->
+  <g clip-path="url(#an-vitre)">
+    <g class="flocons neige">
+      <use href="#an-flocons" x="272" y="-22"/>
+      <use href="#an-flocons" x="272" y="2"/>
+    </g>
+  </g>
+  <rect class="fenetre" x="272" y="2" width="96" height="18" fill-opacity="0"/>
+
+  <!-- Lit de gauche -->
+  <rect class="lit" x="118" y="70" width="64" height="150" rx="4"/>
+  <rect class="oreiller" x="128" y="78" width="44" height="18" rx="4"/>
+  <rect class="drap" x="122" y="112" width="56" height="104" rx="3"/>
+  <use href="#an-personne" x="150" y="100"/>
+
+  <!-- Lit de droite -->
+  <rect class="lit" x="458" y="70" width="64" height="150" rx="4"/>
+  <rect class="oreiller" x="468" y="78" width="44" height="18" rx="4"/>
+  <rect class="drap" x="462" y="112" width="56" height="104" rx="3"/>
+  <use href="#an-personne" x="490" y="100"/>
+
+  <!-- La dose unique, à égale distance -->
+  <rect class="table" x="284" y="100" width="72" height="44" rx="4"/>
+  <rect class="fiole" x="313" y="108" width="14" height="28" rx="3"/>
+  <rect class="ambre" x="315" y="120" width="10" height="14" rx="2"/>
+  <rect class="ambre" x="315" y="104" width="10" height="5" rx="1"/>
+
+  <!-- Vous -->
+  <g class="vous" transform="translate(320 222)">
+    <circle class="vous-anneau" r="16"/>
+    <rect class="epaules" x="-12" y="-5" width="24" height="10" rx="5"/>
+    <circle class="tete" r="5.5"/>
+  </g>
+</svg>

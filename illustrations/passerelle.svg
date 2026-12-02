@@ -1,0 +1,60 @@
+<svg class="il il-passerelle" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" role="img" aria-label="Vue en coupe d'un ravin : une passerelle de cordes tendue entre deux falaises. Vous et trois randonneurs êtes dessus. Derrière vous, votre ami Malo est suspendu à la dernière section. À côté de vous, la corde que vous pouvez trancher. Les cordes s'effilochent.">
+  <style>
+    .il-passerelle .falaise { fill: #151b2b; stroke: #3a4357; stroke-width: 1.5; stroke-linejoin: round; }
+    .il-passerelle .vide { fill: url(#pa-vide); }
+    .il-passerelle .corde { fill: none; stroke: #aab0bf; stroke-width: 2; }
+    .il-passerelle .main-courante { fill: none; stroke: #858da0; stroke-width: 1.2; }
+    .il-passerelle .suspente { stroke: #858da0; stroke-width: 1; }
+    .il-passerelle .silhouette { fill: #ece8df; }
+    .il-passerelle .corps { fill: #6b7489; }
+    .il-passerelle .vous .corps { fill: #aab0bf; }
+    .il-passerelle .vous-anneau { fill: none; stroke: #ece8df; stroke-opacity: 0.35; }
+    .il-passerelle .coupe { fill: none; stroke: #e9a845; stroke-width: 2.5; stroke-linecap: round; }
+    .il-passerelle .ambre { fill: #e9a845; }
+    .il-passerelle .effiloche { fill: none; stroke: #ece8df; stroke-width: 1.2; stroke-linecap: round; }
+    /* La passerelle oscille ; les cordes s'effilochent pendant les 15 secondes. */
+    .il-passerelle .pont { animation: passerelle-oscille 3.2s ease-in-out infinite alternate; transform-origin: 320px 60px; }
+    @keyframes passerelle-oscille { from { transform: rotate(-0.5deg); } to { transform: rotate(0.5deg); } }
+    .il-passerelle .effiloche { stroke-dasharray: 14; stroke-dashoffset: 14; animation: passerelle-cede var(--duree-minuteur, 15s) linear forwards; }
+    @keyframes passerelle-cede { to { stroke-dashoffset: 0; } }
+    @media (prefers-reduced-motion: reduce) { .il-passerelle .pont, .il-passerelle .effiloche { animation: none; } .il-passerelle .effiloche { stroke-dashoffset: 4; } }
+  </style>
+  <defs>
+    <linearGradient id="pa-vide" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d1220" stop-opacity="0"/>
+      <stop offset="1" stop-color="#05070d" stop-opacity="0.8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Le ravin -->
+  <rect class="vide" x="90" y="70" width="460" height="212"/>
+  <path class="falaise" d="M-2 282 V70 H96 L84 140 L100 210 L88 282 Z"/>
+  <path class="falaise" d="M642 282 V70 H544 L556 150 L540 220 L552 282 Z"/>
+
+  <g class="pont">
+    <!-- Main courante et tablier -->
+    <path class="main-courante" d="M96 46 Q320 120 544 46"/>
+    <path class="corde" d="M96 70 Q320 150 544 70"/>
+    <path class="suspente" d="M140 60 V86 M184 72 V100 M228 82 V111 M272 88 V118 M316 90 V120 M360 89 V119 M404 84 V114 M448 76 V105 M492 64 V92"/>
+
+    <!-- Malo, suspendu à la dernière section, côté gauche -->
+    <circle class="silhouette" cx="134" cy="102" r="5"/>
+    <rect class="corps" x="128" y="108" width="12" height="22" rx="5"/>
+    <path class="main-courante" d="M128 104 L126 84 M140 104 L144 86"/>
+    <!-- Les cordes qui cèdent, près de lui -->
+    <path class="effiloche" d="M112 74 l-6 10 M118 78 l2 12 M122 79 l8 9"/>
+
+    <!-- Les trois randonneurs, et vous -->
+    <circle class="silhouette" cx="300" cy="88" r="5"/><rect class="corps" x="294" y="94" width="12" height="22" rx="5"/>
+    <circle class="silhouette" cx="344" cy="88" r="5"/><rect class="corps" x="338" y="94" width="12" height="22" rx="5"/>
+    <circle class="silhouette" cx="388" cy="84" r="5"/><rect class="corps" x="382" y="90" width="12" height="22" rx="5"/>
+    <g class="vous" transform="translate(256 84)">
+      <circle class="vous-anneau" cy="10" r="20"/>
+      <circle class="silhouette" r="5"/>
+      <rect class="corps" x="-6" y="6" width="12" height="22" rx="5"/>
+    </g>
+    <!-- La corde que vous pouvez trancher -->
+    <path class="coupe" d="M216 96 L226 108 M226 96 L216 108"/>
+    <circle class="ambre" cx="221" cy="102" r="2.5"/>
+  </g>
+</svg>

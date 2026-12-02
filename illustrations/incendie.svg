@@ -1,0 +1,84 @@
+<svg class="il il-incendie" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" role="img" aria-label="Plan vu de dessus : un couloir enfumé, le feu au bout. Deux portes se font face. Derrière l'une, votre frère. Derrière l'autre, deux enfants.">
+  <style>
+    .il-incendie .piece { fill: #151b2b; }
+    .il-incendie .mur { fill: none; stroke: #8c94a8; stroke-width: 4; stroke-linecap: square; }
+    .il-incendie .meuble { fill: #1d2437; stroke: #3a4357; }
+    .il-incendie .porte { fill: none; stroke: #e9a845; stroke-width: 2; }
+    .il-incendie .porte-arc { fill: none; stroke: #e9a845; stroke-width: 1.2; stroke-dasharray: 3 4; }
+    .il-incendie .personne .epaules { fill: #6b7489; }
+    .il-incendie .personne .tete { fill: #ece8df; }
+    .il-incendie .vous-anneau { fill: none; stroke: #ece8df; stroke-opacity: 0.35; }
+    .il-incendie .vous .epaules { fill: #aab0bf; }
+    .il-incendie .vous .tete { fill: #ece8df; }
+    .il-incendie .fumee { stroke: #aab0bf; stroke-width: 1.2; stroke-opacity: 0.5; }
+    .il-incendie .flamme { fill: #c8693a; }
+    .il-incendie .flamme-coeur { fill: #e9a845; fill-opacity: 0.55; }
+    /* La fumée gagne lentement le couloir ; les flammes vacillent à peine. */
+    .il-incendie .front { animation: incendie-avance 18s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes incendie-avance { from { transform: translateX(0); } to { transform: translateX(-90px); } }
+    .il-incendie .flammes { animation: incendie-vacille 2.4s ease-in-out infinite alternate; transform-origin: 600px 145px; }
+    @keyframes incendie-vacille { to { transform: scale(1.04, 0.96); opacity: 0.85; } }
+    @media (prefers-reduced-motion: reduce) { .il-incendie .front, .il-incendie .flammes { animation: none; } }
+  </style>
+  <defs>
+    <pattern id="in-hachures" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line class="fumee" x1="0" y1="0" x2="0" y2="10"/>
+    </pattern>
+    <linearGradient id="in-fondu-fumee" x1="0" x2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="0.35" stop-color="#fff" stop-opacity="1"/>
+    </linearGradient>
+    <mask id="in-masque-fumee" maskUnits="userSpaceOnUse" x="300" y="0" width="420" height="280">
+      <rect x="300" y="118" width="420" height="54" fill="url(#in-fondu-fumee)"/>
+    </mask>
+    <clipPath id="in-couloir"><rect x="0" y="122" width="640" height="46"/></clipPath>
+    <g id="in-personne" class="personne">
+      <rect fill="#6b7489" x="-12" y="-5" width="24" height="10" rx="5"/>
+      <circle fill="#ece8df" r="5.5"/>
+    </g>
+  </defs>
+
+  <!-- Les deux chambres, de même taille -->
+  <rect class="piece" x="230" y="18" width="220" height="102"/>
+  <rect class="piece" x="230" y="170" width="220" height="92"/>
+
+  <!-- Chambre du haut : votre frère -->
+  <rect class="meuble" x="380" y="36" width="52" height="34" rx="3"/>
+  <use href="#in-personne" x="406" y="53"/>
+
+  <!-- Chambre du bas : deux enfants -->
+  <rect class="meuble" x="370" y="206" width="62" height="38" rx="3"/>
+  <use href="#in-personne" transform="translate(390 225) scale(0.78)"/>
+  <use href="#in-personne" transform="translate(414 225) scale(0.78)"/>
+
+  <!-- Fumée et feu au bout du couloir -->
+  <g clip-path="url(#in-couloir)">
+    <g class="front">
+      <rect x="300" y="118" width="440" height="54" fill="url(#in-hachures)" mask="url(#in-masque-fumee)"/>
+    </g>
+    <g class="flammes">
+      <path class="flamme" d="M560 168 C566 150 556 140 570 124 C574 138 584 140 582 124 C596 136 600 150 606 140 C612 150 604 160 620 168 Z"/>
+      <path class="flamme" d="M600 168 C604 152 612 146 616 130 C626 142 640 148 640 168 Z"/>
+      <path class="flamme-coeur" d="M576 168 C580 158 586 154 590 142 C596 154 604 158 606 168 Z"/>
+    </g>
+  </g>
+
+  <!-- Les murs, avec les deux portes face à face -->
+  <path class="mur" d="M230 18 H450 V120 M230 18 V120"/>
+  <path class="mur" d="M230 262 H450 V170 M230 262 V170"/>
+  <path class="mur" d="M-10 120 H310 M350 120 H650"/>
+  <path class="mur" d="M-10 170 H310 M350 170 H650"/>
+
+  <!-- Portes (ce sur quoi vous pouvez agir) -->
+  <line class="porte" x1="310" y1="120" x2="310" y2="84"/>
+  <path class="porte-arc" d="M350 120 A40 40 0 0 0 310 80"/>
+  <line class="porte" x1="310" y1="170" x2="310" y2="206"/>
+  <path class="porte-arc" d="M350 170 A40 40 0 0 1 310 210"/>
+
+  <!-- Vous, dans le couloir -->
+  <g class="vous" transform="translate(150 145)">
+    <circle class="vous-anneau" r="16"/>
+    <rect class="epaules" x="-12" y="-5" width="24" height="10" rx="5"/>
+    <circle class="tete" r="5.5"/>
+  </g>
+</svg>

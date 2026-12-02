@@ -1,0 +1,68 @@
+<svg class="il il-vanne" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" role="img" aria-label="Vue en coupe de la vallée : la centrale en haut, d'où l'eau descend vers un camping-car où dorment cinq personnes. Un canal sec mène à un moulin isolé où vit un homme. La vanne est à l'entrée de ce canal.">
+  <style>
+    .il-vanne .sol { fill: #151b2b; stroke: #3a4357; stroke-width: 1.5; }
+    .il-vanne .bati { fill: #1d2437; stroke: #ece8df; stroke-width: 1.5; stroke-linejoin: round; }
+    .il-vanne .trait { fill: none; stroke: #858da0; stroke-width: 1.2; }
+    .il-vanne .canal-sec { fill: none; stroke: #3a4357; stroke-width: 6; stroke-linecap: round; stroke-dasharray: 2 8; }
+    .il-vanne .eau { fill: none; stroke: #5d79b0; stroke-width: 7; stroke-linecap: round; stroke-opacity: 0.8; }
+    .il-vanne .eau-vanne-flux { fill: none; stroke: #a9bde6; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 6 18; stroke-opacity: 0.7; }
+    .il-vanne .crue { fill: #5d79b0; fill-opacity: 0.42; }
+    .il-vanne .crue-ligne { stroke: #a9bde6; stroke-opacity: 0.8; stroke-width: 1.5; }
+    .il-vanne .silhouette { fill: #ece8df; }
+    .il-vanne .fenetre { fill: #252d43; }
+    .il-vanne .ambre { fill: #e9a845; }
+    .il-vanne .ambre-trait { fill: none; stroke: #e9a845; stroke-width: 2.5; }
+    /* L'eau coule ; la crue vanne-monte pendant les 20 secondes du minuteur. */
+    .il-vanne .eau-vanne-flux { animation: vanne-flux 1.6s linear infinite; }
+    @keyframes vanne-flux { to { stroke-dashoffset: -24; } }
+    .il-vanne .niveau { animation: vanne-monte var(--duree-minuteur, 20s) linear forwards; }
+    @keyframes vanne-monte { from { transform: translateY(0); } to { transform: translateY(-18px); } }
+    @media (prefers-reduced-motion: reduce) { .il-vanne .eau-vanne-flux, .il-vanne .niveau { animation: none; } }
+  </style>
+  <defs>
+    <clipPath id="va-vallee"><path d="M410 150 L478 228 H642 V150 Z"/></clipPath>
+  </defs>
+
+  <!-- Le relief -->
+  <path class="sol" d="M-2 282 V206 H118 L286 82 H354 L478 228 H642 V282 Z"/>
+
+  <!-- Canal sec vers le moulin (côté gauche) -->
+  <path class="canal-sec" d="M288 92 L130 206"/>
+  <!-- Torrent vers le camping (côté droit) -->
+  <path class="eau" d="M352 92 L474 222"/>
+  <path class="eau-flux" d="M352 92 L474 222"/>
+
+  <!-- La centrale -->
+  <rect class="bati" x="294" y="44" width="52" height="38" rx="2"/>
+  <path class="trait" d="M306 56 H334 M306 66 H334"/>
+  <!-- La vanne, à l'entrée du canal sec -->
+  <circle class="ambre-trait" cx="276" cy="92" r="11"/>
+  <path class="ambre-trait" d="M276 81 V103 M265 92 H287"/>
+  <circle class="ambre" cx="276" cy="92" r="3.5"/>
+
+  <!-- Le moulin et son habitant -->
+  <path class="bati" d="M34 206 V168 L62 148 L90 168 V206 Z"/>
+  <rect class="fenetre" x="54" y="172" width="16" height="14" rx="1"/>
+  <circle class="silhouette" cx="62" cy="177" r="3.5"/>
+  <circle class="trait" cx="100" cy="186" r="16"/>
+  <path class="trait" d="M100 170 V202 M84 186 H116 M89 175 L111 197 M111 175 L89 197"/>
+
+  <!-- Le camping-car et ses cinq occupants -->
+  <path class="bati" d="M520 226 V194 Q520 186 528 186 H604 Q616 186 616 198 V226 Z"/>
+  <rect class="fenetre" x="528" y="194" width="80" height="14" rx="2"/>
+  <circle class="silhouette" cx="538" cy="201" r="3.5"/>
+  <circle class="silhouette" cx="553" cy="201" r="3.5"/>
+  <circle class="silhouette" cx="568" cy="201" r="3.5"/>
+  <circle class="silhouette" cx="583" cy="201" r="3.5"/>
+  <circle class="silhouette" cx="598" cy="201" r="3.5"/>
+  <circle class="bati" cx="540" cy="227" r="6"/>
+  <circle class="bati" cx="598" cy="227" r="6"/>
+
+  <!-- La crue dans le fond de vallée -->
+  <g clip-path="url(#va-vallee)">
+    <g class="niveau">
+      <path class="crue" d="M462 222 Q478 218 494 222 T526 222 T558 222 T590 222 T622 222 T654 222 V290 H462 Z"/>
+      <path class="crue-ligne" fill="none" d="M462 222 Q478 218 494 222 T526 222 T558 222 T590 222 T622 222 T654 222"/>
+    </g>
+  </g>
+</svg>

@@ -296,6 +296,19 @@ select:focus-visible {
   white-space: nowrap;
 }
 
+/* Illustration du dilemme : un plan de situation, entre la progression et le titre. */
+.illustration {
+  margin: 0 0 32px;
+}
+.illustration svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.illustration.en-pause * {
+  animation-play-state: paused !important;
+}
+
 .titre-dilemme {
   font-family: var(--police-lecture);
   font-size: clamp(2rem, 1.6rem + 1.6vw, 2.75rem);
@@ -555,6 +568,7 @@ select:focus-visible {
   .titre-page { font-size: 1.875rem; }
   .texte-dilemme { font-size: 1.1875rem; }
   .progression { margin-bottom: 32px; }
+  .illustration { margin-bottom: 24px; }
   .liste-scores { grid-template-columns: 1fr; }
   .actions > .bouton { flex: 1 1 100%; }
   .dialogue { padding: 24px; }
