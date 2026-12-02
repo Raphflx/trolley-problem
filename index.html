@@ -12,8 +12,10 @@
 </head>
 <body>
   <header class="entete">
-    <span class="marque">Dilemmes</span>
-    <a class="lien-portfolio" href="https://chpraph.fr/#projets">&larr; chpraph.fr</a>
+    <a class="retour" href="https://chpraph.fr/#projets">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 3-5 5 5 5"/></svg>
+      Retour à chpraph.fr
+    </a>
   </header>
 
   <main id="app">
@@ -226,6 +228,19 @@
     </section>
 
   </main>
+
+  <!-- Confirmation avant de quitter une partie en cours -->
+  <dialog id="confirmation-sortie" class="dialogue" aria-labelledby="titre-sortie" aria-describedby="texte-sortie">
+    <form method="dialog">
+      <h2 id="titre-sortie" class="titre-dialogue">Quitter la partie&nbsp;?</h2>
+      <p id="texte-sortie">Vos réponses et vos résultats ne sont pas enregistrés. Si vous quittez maintenant, cette partie sera perdue et il faudra recommencer depuis le début.</p>
+      <p class="aide-dialogue">Le minuteur est en pause pendant que vous décidez.</p>
+      <div class="actions">
+        <button type="submit" value="quitter" class="bouton bouton-secondaire">Quitter le jeu</button>
+        <button type="submit" value="continuer" class="bouton bouton-principal" autofocus>Continuer la partie</button>
+      </div>
+    </form>
+  </dialog>
 
   <script src="lib/chart.umd.min.js"></script>
   <script type="module" src="js/main.js"></script>
