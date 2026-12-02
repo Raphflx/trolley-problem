@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aperçu des illustrations</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    /* Proposition d'emplacement : un bandeau entre la progression et le titre. */
+    .illustration { margin: 0 0 32px; }
+    .illustration svg { display: block; width: 100%; height: auto; }
+    .apercu + .apercu { margin-top: 96px; padding-top: 64px; border-top: 1px solid var(--filet); }
+    .note { color: var(--texte-3); font-size: 0.9375rem; margin: 0 0 24px; }
+    .rejouer { margin-left: 8px; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="colonne" id="apercus">
+      <p class="note">Aperçu interne, non publié. Les animations démarrent au chargement.
+        <button type="button" class="bouton bouton-secondaire rejouer" id="rejouer">Rejouer les animations</button></p>
+    </div>
+  </main>
+
+  <script type="module">
+    const APERCUS = [
+      { id: 'aiguillage', image: 'aiguillage.svg', numero: 1 },
+      { id: 'vanne', image: 'vanne.svg', numero: 9 },
+      { id: 'incendie', image: 'incendie.svg', numero: 7 },
+    ];
+    const conteneur = document.getElementById('apercus');
+    const dilemmes = await (await fetch('../data/dilemmes.json', { cache: 'no-cache' })).json();
+
+    async function afficher() {
+      conteneur.querySelectorAll('.apercu').forEach((e) => e.remove());
+      for (const a of APERCUS) {
+        const d = dilemmes.find((x) => x.id === a.id);
+        const svg = await (await fetch(`../illustrations/${a.image}`, { cache: 'no-cache' })).text();
+        const section = document.createElement('section');
+        section.className = 'apercu';
+        const traverses = dilemmes.map((_, i) =>
+          `<span class="traverse${i < a.numero - 1 ? ' faite' : ''}${i === a.numero - 1 ? ' courante' : ''}"></span>`).join('');
+        const minuteur = d.minuteur ? `
+          <div class="minuteur">
+            <p class="minuteur-annonce">Situation minutée : sans réponse de votre part dans les ${d.minuteur} secondes, le choix « ${d.options.find((o) => o.passive).libelle} » sera retenu.</p>
+            <div class="minuteur-ligne"><div class="minuteur-barre"><div id="minuteur-remplissage"></div></div><span class="minuteur-secondes">${d.minuteur} s</span></div>
+          </div>` : '';
+        section.innerHTML = `
+          <div class="progression"><div class="voie">${traverses}</div><span class="progression-texte">${a.numero} / ${dilemmes.length}</span></div>
+          <figure class="illustration" style="--duree-minuteur:${d.minuteur || 20}s">${svg}</figure>
+          <h2 class="titre-dilemme">${d.titre}</h2>
+          ${minuteur}
+          <p class="texte-dilemme">${d.texte}</p>
+          <div class="options ${d.options.length === 3 ? 'options-trois' : ''}">${d.options.map((o) => `<button class="bouton bouton-option" type="button">${o.libelle}</button>`).join('')}</div>`;
+        conteneur.appendChild(section);
+      }
+    }
+    await afficher();
+    document.getElementById('rejouer').addEventListener('click', afficher);
+  </script>
+</body>
+</html>
