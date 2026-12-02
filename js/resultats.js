@@ -93,6 +93,9 @@ function configRadar(axes, scores, { echelle = 1, animation = true, infobulles =
     },
     options: {
       responsive: echelle === 1,
+      // Export : taille en pixels fixe, quelle que soit la densité de l'écran
+      // (sinon le radar est dessiné 2 ou 3 fois trop grand sur mobile).
+      ...(echelle === 1 ? {} : { devicePixelRatio: 1 }),
       maintainAspectRatio: false,
       animation: animation ? { duration: 900, easing: 'easeOutQuart' } : false,
       layout: { padding: 4 * echelle },
@@ -198,8 +201,8 @@ export async function telechargerProfil({ titreJeu, profil, axes, scores, instin
   const L = 1080;
   const marge = 80;
   const large = L - 2 * marge;
-  const tailleRadar = 880;
-  const hauteurRadar = 740; // le radar est limité en largeur par ses étiquettes
+  const tailleRadar = L; // toute la largeur : les étiquettes débordent dans les marges
+  const hauteurRadar = 720; // le radar est limité en largeur par ses étiquettes
 
   // Radar redessiné hors écran, sans animation.
   const toile = document.createElement('canvas');
@@ -244,7 +247,7 @@ export async function telechargerProfil({ titreJeu, profil, axes, scores, instin
   }
   y += 48;
 
-  c.drawImage(toile, (L - tailleRadar) / 2, y);
+  c.drawImage(toile, (L - tailleRadar) / 2, y, tailleRadar, hauteurRadar);
   radarExport.destroy();
   y += hauteurRadar + 48;
 
