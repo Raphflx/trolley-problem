@@ -509,6 +509,29 @@ select:focus-visible {
   }
 }
 
+/* --- Confirmation de sortie ------------------------------------------- */
+
+.dialogue {
+  width: min(32rem, calc(100vw - 40px));
+  padding: 32px;
+  border: 1px solid var(--filet-fort);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--texte);
+}
+.dialogue::backdrop { background: rgb(7 10 18 / 0.72); }
+.dialogue[open] { animation: entree 220ms var(--courbe) both; }
+.titre-dialogue {
+  font-family: var(--police-lecture);
+  font-size: 1.75rem;
+  line-height: 1.2;
+  font-weight: 400;
+  margin-bottom: 16px;
+}
+.dialogue p { margin: 0 0 12px; }
+.aide-dialogue { color: var(--texte-2); font-size: 0.9375rem; }
+.dialogue .actions { margin-top: 28px; justify-content: flex-end; }
+
 /* --- Petits écrans ------------------------------------------------------ */
 
 @media (max-width: 860px) {
@@ -532,6 +555,8 @@ select:focus-visible {
   .progression { margin-bottom: 32px; }
   .liste-scores { grid-template-columns: 1fr; }
   .actions > .bouton { flex: 1 1 100%; }
+  .dialogue { padding: 24px; }
+  .titre-dialogue { font-size: 1.5rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -14,7 +14,8 @@ const etat = {
   donnees: null,
   partie: null,
   infos: null,
-  minuteur: null, // { id, fin, duree, annonces:Set }
+  minuteur: null, // { id, fin, duree, annonces:Set, tick }
+  pauseDebut: null, // instant où la confirmation de sortie s'est ouverte
   resultatPartie: null,
 };
 
@@ -73,11 +74,8 @@ function demarrerMinuteur(dilemme) {
   $('#minuteur-alerte').textContent = '';
 
   const duree = dilemme.minuteur * 1000;
-  const fin = performance.now() + duree;
-  etat.minuteur = { id: 0, fin, duree, annonces: new Set() };
-
   const tick = () => {
-    const reste = Math.max(0, fin - performance.now());
+    const reste = Math.max(0, etat.minuteur.fin - performance.now());
     const secondes = Math.ceil(reste / 1000);
     $('#minuteur-secondes').textContent = `${secondes} s`;
     $('#minuteur-remplissage').style.transform = `scaleX(${reste / duree})`;
@@ -94,7 +92,60 @@ function demarrerMinuteur(dilemme) {
     }
     etat.minuteur.id = requestAnimationFrame(tick);
   };
+  etat.minuteur = { id: 0, fin: performance.now() + duree, duree, annonces: new Set(), tick };
   tick();
+}
+
+// ---------------------------------------------------------------------------
+// Confirmation avant de quitter une partie en cours
+
+/**
+ * Met en pause le minuteur et le chronomètre du dilemme pendant la
+ * confirmation, pour que ce temps ne compte pas.
+ */
+function mettreEnPause() {
+  etat.pauseDebut = performance.now();
+  if (etat.minuteur) cancelAnimationFrame(etat.minuteur.id);
+}
+
+function reprendre() {
+  if (etat.pauseDebut === null) return;
+  const duree = performance.now() - etat.pauseDebut;
+  etat.pauseDebut = null;
+  const { partie } = etat;
+  if (partie && partie.debutAffichage !== null) partie.debutAffichage += duree;
+  if (etat.minuteur) {
+    etat.minuteur.fin += duree;
+    etat.minuteur.tick();
+  }
+}
+
+/** Une partie est en cours quand un dilemme est affiché. */
+function partieEnCours() {
+  return Boolean(etat.partie && !etat.partie.terminee && !$('#ecran-dilemme').hidden);
+}
+
+function brancherConfirmationSortie() {
+  const dialogue = $('#confirmation-sortie');
+  let destination = null;
+  $('.retour').addEventListener('click', (e) => {
+    if (!partieEnCours() || typeof dialogue.showModal !== 'function') return;
+    e.preventDefault();
+    destination = e.currentTarget.href;
+    // La mention du minuteur n'apparaît que sur un dilemme minuté.
+    dialogue.querySelector('.aide-dialogue').hidden = !etat.minuteur;
+    mettreEnPause();
+    dialogue.returnValue = '';
+    dialogue.showModal();
+  });
+  // Fermeture par un bouton ou par Échap (Échap = continuer la partie).
+  dialogue.addEventListener('close', () => {
+    if (dialogue.returnValue === 'quitter' && destination) {
+      window.location.href = destination;
+    } else {
+      reprendre();
+    }
+  });
 }
 
 /** La progression : une traverse par dilemme, la courante en ambre. */
@@ -279,6 +330,7 @@ function brancherEvenements() {
 
 async function demarrer() {
   brancherEvenements();
+  brancherConfirmationSortie();
   try {
     etat.donnees = await chargerDonnees();
     $('#nb-dilemmes').textContent = String(etat.donnees.dilemmes.length);
