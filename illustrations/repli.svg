@@ -1,0 +1,66 @@
+<svg class="il il-repli" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" role="img" aria-label="Vue en coupe d'un entrepôt en feu : la toiture fléchit. Vous êtes au milieu de l'escalier, la radio à la main. En bas, la sortie. À l'étage, une voix appelle à l'aide.">
+  <style>
+    .il-repli .interieur { fill: #151b2b; }
+    .il-repli .mur { fill: none; stroke: #8c94a8; stroke-width: 4; stroke-linecap: square; stroke-linejoin: round; }
+    .il-repli .toit { fill: none; stroke: #8c94a8; stroke-width: 4; stroke-linejoin: round; }
+    .il-repli .fissure { fill: none; stroke: #ece8df; stroke-width: 1.2; stroke-opacity: 0.6; }
+    .il-repli .plancher { stroke: #8c94a8; stroke-width: 4; stroke-linecap: square; }
+    .il-repli .marches { fill: none; stroke: #ece8df; stroke-width: 1.5; stroke-linejoin: round; }
+    .il-repli .sortie { fill: #0d1220; stroke: #ece8df; stroke-width: 1.5; }
+    .il-repli .fleche { fill: none; stroke: #858da0; stroke-width: 1.5; stroke-dasharray: 3 4; }
+    .il-repli .caisse { fill: #1d2437; stroke: #3a4357; }
+    .il-repli .flamme { fill: #c8693a; }
+    .il-repli .flamme-coeur { fill: #e9a845; fill-opacity: 0.55; }
+    .il-repli .fumee { fill: #aab0bf; fill-opacity: 0.08; }
+    .il-repli .voix { fill: none; stroke: #ece8df; stroke-width: 1.5; stroke-linecap: round; }
+    .il-repli .silhouette { fill: #ece8df; }
+    .il-repli .corps { fill: #aab0bf; }
+    .il-repli .ambre { fill: #e9a845; }
+    .il-repli .vous-anneau { fill: none; stroke: #ece8df; stroke-opacity: 0.35; }
+    /* La voix revient par vagues ; les flammes vacillent. */
+    .il-repli .voix { animation: repli-appel 2.2s ease-out infinite; }
+    @keyframes repli-appel { from { opacity: 0.9; } to { opacity: 0.1; } }
+    .il-repli .flammes { animation: repli-vacille 2.4s ease-in-out infinite alternate; transform-origin: 560px 240px; }
+    @keyframes repli-vacille { to { transform: scale(1.04, 0.95); opacity: 0.85; } }
+    @media (prefers-reduced-motion: reduce) { .il-repli .voix, .il-repli .flammes { animation: none; } }
+  </style>
+
+  <!-- L'entrepôt et sa toiture qui fléchit -->
+  <path class="interieur" d="M60 250 V60 L320 34 Q330 58 340 34 L600 60 V250 Z"/>
+  <path class="fumee" d="M60 60 L320 34 Q330 58 340 34 L600 60 V120 H60 Z"/>
+  <path class="toit" d="M50 60 L320 34 Q330 58 340 34 L610 60"/>
+  <path class="fissure" d="M326 46 L320 60 L330 70 M334 44 L342 58"/>
+  <path class="mur" d="M60 60 V250 M600 60 V250"/>
+  <path class="plancher" d="M60 250 H600"/>
+  <!-- L'étage -->
+  <path class="plancher" d="M60 140 H250 M330 140 H600"/>
+
+  <!-- L'escalier -->
+  <path class="marches" d="M150 250 V236 H170 V222 H190 V208 H210 V194 H230 V180 H250 V166 H270 V152 H290 V140 H330"/>
+
+  <!-- La sortie, en bas -->
+  <rect class="sortie" x="72" y="196" width="36" height="54"/>
+  <path class="fleche" d="M196 228 C160 260 130 230 116 224"/>
+
+  <!-- La voix, à l'étage -->
+  <circle class="silhouette" cx="470" cy="112" r="5"/>
+  <rect class="corps" x="463" y="119" width="14" height="21" rx="5"/>
+  <path class="voix" d="M446 104 a16 16 0 0 0 0 20 M436 96 a28 28 0 0 0 0 36"/>
+  <rect class="caisse" x="520" y="104" width="44" height="36"/>
+  <rect class="caisse" x="380" y="114" width="36" height="26"/>
+
+  <!-- Vous, dans l'escalier, la radio à la main -->
+  <g transform="translate(220 172)">
+    <circle class="vous-anneau" cy="-2" r="18"/>
+    <circle class="silhouette" cy="-10" r="5"/>
+    <rect class="corps" x="-7" y="-3" width="14" height="22" rx="5"/>
+    <rect class="ambre" x="9" y="-2" width="6" height="12" rx="1.5"/>
+  </g>
+
+  <!-- Le feu au rez-de-chaussée -->
+  <g class="flammes">
+    <path class="flamme" d="M500 250 C506 226 496 214 512 194 C516 212 528 214 526 196 C542 210 548 228 556 214 C566 226 560 238 578 250 Z"/>
+    <path class="flamme-coeur" d="M518 250 C522 236 530 230 534 216 C542 230 550 236 552 250 Z"/>
+  </g>
+  <rect class="caisse" x="420" y="214" width="44" height="36"/>
+</svg>

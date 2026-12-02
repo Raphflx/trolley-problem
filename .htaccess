@@ -1,10 +1,10 @@
 # Cache du navigateur
-# Les fichiers du jeu (HTML, CSS, JS, JSON) sont revalidés à chaque visite :
+# Les fichiers du jeu (HTML, CSS, JS, JSON, illustrations SVG) sont revalidés à chaque visite :
 # le navigateur garde sa copie, mais demande au serveur si elle a changé.
 # Sans cela, après une mise à jour, un navigateur peut mélanger le nouvel
 # index.html avec d'anciens CSS et JS.
 <IfModule mod_headers.c>
-  <FilesMatch "\.(html|css|js|json)$">
+  <FilesMatch "\.(html|css|js|json|svg)$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
   # Polices : elles ne changent pas.

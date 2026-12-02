@@ -1,23 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" role="img" aria-label="Vue en coupe de la vallée : la centrale en haut, d'où l'eau descend vers un camping-car où dorment cinq personnes. Un canal sec mène à un moulin isolé où vit un homme. La vanne est à l'entrée de ce canal.">
+<svg class="il il-vanne" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" role="img" aria-label="Vue en coupe de la vallée : la centrale en haut, d'où l'eau descend vers un camping-car où dorment cinq personnes. Un canal sec mène à un moulin isolé où vit un homme. La vanne est à l'entrée de ce canal.">
   <style>
-    .sol { fill: #151b2b; stroke: #3a4357; stroke-width: 1.5; }
-    .bati { fill: #1d2437; stroke: #ece8df; stroke-width: 1.5; stroke-linejoin: round; }
-    .trait { fill: none; stroke: #858da0; stroke-width: 1.2; }
-    .canal-sec { fill: none; stroke: #3a4357; stroke-width: 6; stroke-linecap: round; stroke-dasharray: 2 8; }
-    .eau { fill: none; stroke: #5d79b0; stroke-width: 7; stroke-linecap: round; stroke-opacity: 0.8; }
-    .eau-flux { fill: none; stroke: #a9bde6; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 6 18; stroke-opacity: 0.7; }
-    .crue { fill: #5d79b0; fill-opacity: 0.42; }
-    .crue-ligne { stroke: #a9bde6; stroke-opacity: 0.8; stroke-width: 1.5; }
-    .silhouette { fill: #ece8df; }
-    .fenetre { fill: #252d43; }
-    .ambre { fill: #e9a845; }
-    .ambre-trait { fill: none; stroke: #e9a845; stroke-width: 2.5; }
-    /* L'eau coule ; la crue monte pendant les 20 secondes du minuteur. */
-    .eau-flux { animation: flux 1.6s linear infinite; }
-    @keyframes flux { to { stroke-dashoffset: -24; } }
-    .niveau { animation: monte var(--duree-minuteur, 20s) linear forwards; }
-    @keyframes monte { from { transform: translateY(0); } to { transform: translateY(-18px); } }
-    @media (prefers-reduced-motion: reduce) { .eau-flux, .niveau { animation: none; } }
+    .il-vanne .sol { fill: #151b2b; stroke: #3a4357; stroke-width: 1.5; }
+    .il-vanne .bati { fill: #1d2437; stroke: #ece8df; stroke-width: 1.5; stroke-linejoin: round; }
+    .il-vanne .trait { fill: none; stroke: #858da0; stroke-width: 1.2; }
+    .il-vanne .canal-sec { fill: none; stroke: #3a4357; stroke-width: 6; stroke-linecap: round; stroke-dasharray: 2 8; }
+    .il-vanne .eau { fill: none; stroke: #5d79b0; stroke-width: 7; stroke-linecap: round; stroke-opacity: 0.8; }
+    .il-vanne .eau-vanne-flux { fill: none; stroke: #a9bde6; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 6 18; stroke-opacity: 0.7; }
+    .il-vanne .crue { fill: #5d79b0; fill-opacity: 0.42; }
+    .il-vanne .crue-ligne { stroke: #a9bde6; stroke-opacity: 0.8; stroke-width: 1.5; }
+    .il-vanne .silhouette { fill: #ece8df; }
+    .il-vanne .fenetre { fill: #252d43; }
+    .il-vanne .ambre { fill: #e9a845; }
+    .il-vanne .ambre-trait { fill: none; stroke: #e9a845; stroke-width: 2.5; }
+    /* L'eau coule ; la crue vanne-monte pendant les 20 secondes du minuteur. */
+    .il-vanne .eau-vanne-flux { animation: vanne-flux 1.6s linear infinite; }
+    @keyframes vanne-flux { to { stroke-dashoffset: -24; } }
+    .il-vanne .niveau { animation: vanne-monte var(--duree-minuteur, 20s) linear forwards; }
+    @keyframes vanne-monte { from { transform: translateY(0); } to { transform: translateY(-18px); } }
+    @media (prefers-reduced-motion: reduce) { .il-vanne .eau-vanne-flux, .il-vanne .niveau { animation: none; } }
   </style>
   <defs>
     <clipPath id="va-vallee"><path d="M410 150 L478 228 H642 V150 Z"/></clipPath>

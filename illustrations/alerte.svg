@@ -1,0 +1,48 @@
+<svg class="il il-alerte" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" role="img" aria-label="Vue en coupe : à gauche, le barrage retient le lac. Une fissure possible, incertaine, sur sa paroi. Vous êtes au poste de surveillance, sur le barrage, à côté du bouton d'alerte. En aval, la ville endormie et la route de montagne.">
+  <style>
+    .il-alerte .sol { fill: #151b2b; stroke: #3a4357; stroke-width: 1.5; }
+    .il-alerte .lac { fill: #5d79b0; fill-opacity: 0.42; }
+    .il-alerte .lac-ligne { fill: none; stroke: #a9bde6; stroke-opacity: 0.8; stroke-width: 1.5; }
+    .il-alerte .barrage { fill: #1d2437; stroke: #ece8df; stroke-width: 1.5; stroke-linejoin: round; }
+    .il-alerte .fissure { fill: none; stroke: #ece8df; stroke-width: 1.5; stroke-linejoin: round; stroke-dasharray: 4 3; }
+    .il-alerte .bati { fill: #1d2437; stroke: #ece8df; stroke-width: 1.5; stroke-linejoin: round; }
+    .il-alerte .maison { fill: #1d2437; stroke: #858da0; stroke-width: 1.2; stroke-linejoin: round; }
+    .il-alerte .route { fill: none; stroke: #858da0; stroke-width: 1.2; stroke-dasharray: 3 4; }
+    .il-alerte .silhouette { fill: #ece8df; }
+    .il-alerte .ambre { fill: #e9a845; }
+    .il-alerte .ambre-trait { fill: none; stroke: #e9a845; stroke-width: 2; }
+    /* Une chance sur trois : la fissure apparaît et s'efface, sans jamais trancher. */
+    .il-alerte .fissure { animation: alerte-doute 4s ease-in-out infinite alternate; }
+    @keyframes alerte-doute { from { stroke-opacity: 0.85; } to { stroke-opacity: 0.12; } }
+    @media (prefers-reduced-motion: reduce) { .il-alerte .fissure { animation: none; stroke-opacity: 0.5; } }
+  </style>
+
+  <!-- Le lac retenu -->
+  <path class="lac" d="M-2 92 H186 V244 H-2 Z"/>
+  <path class="lac-ligne" d="M-2 92 Q14 88 30 92 T62 92 T94 92 T126 92 T158 92 T190 92"/>
+  <!-- Le relief et la vallée en aval -->
+  <path class="sol" d="M-2 282 V244 H190 L230 236 C300 226 330 180 380 214 C420 240 460 246 642 246 V282 Z"/>
+  <!-- Le barrage -->
+  <path class="barrage" d="M180 70 H222 L262 240 H180 Z"/>
+  <path class="fissure" d="M214 124 L222 140 L216 156 L228 174 L222 194"/>
+
+  <!-- Le poste de surveillance, sur la crête -->
+  <rect class="bati" x="186" y="44" width="40" height="26" rx="2"/>
+  <circle class="silhouette" cx="200" cy="57" r="3.5"/>
+  <circle class="ambre" cx="215" cy="57" r="4.5"/>
+  <circle class="ambre-trait" cx="215" cy="57" r="8" stroke-opacity="0.5"/>
+
+  <!-- La route de montagne -->
+  <path class="route" d="M300 222 C330 190 360 170 400 168 S470 150 500 120 S560 90 640 86"/>
+
+  <!-- La ville endormie -->
+  <path class="maison" d="M440 246 V226 L452 216 L464 226 V246"/>
+  <path class="maison" d="M470 246 V220 L484 208 L498 220 V246"/>
+  <path class="maison" d="M504 246 V230 L514 222 L524 230 V246"/>
+  <path class="maison" d="M530 246 V218 L546 206 L562 218 V246"/>
+  <path class="maison" d="M568 246 V228 L580 218 L592 228 V246"/>
+  <path class="maison" d="M598 246 V222 L612 212 L626 222 V246"/>
+  <rect x="480" y="228" width="8" height="8" fill="#252d43"/>
+  <rect x="542" y="224" width="8" height="8" fill="#252d43"/>
+  <rect x="608" y="230" width="8" height="8" fill="#252d43"/>
+</svg>

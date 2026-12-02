@@ -1,22 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" role="img" aria-label="Vue de dessus : un wagon lancé vers un aiguillage. Sur la voie principale, cinq ouvriers. Sur la voie secondaire, un seul. Le levier est à côté de vous.">
+<svg class="il il-aiguillage" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" role="img" aria-label="Vue de dessus : un wagon lancé vers un aiguillage. Sur la voie principale, cinq ouvriers. Sur la voie secondaire, un seul. Le levier est à côté de vous.">
   <style>
-    .traverses { stroke: #252d43; }
-    .rails { fill: #8c94a8; }
-    .ouvrier .epaules { fill: #6b7489; }
-    .ouvrier .tete { fill: #ece8df; }
-    .wagon-caisse { fill: #1d2437; stroke: #ece8df; stroke-width: 1.5; }
-    .wagon-lattes { stroke: #858da0; stroke-width: 1; }
-    .vitesse { stroke: #858da0; stroke-width: 1.5; stroke-linecap: round; }
-    .levier-socle { fill: #1d2437; stroke: #3a4357; }
-    .levier-tige { stroke: #ece8df; stroke-width: 3; stroke-linecap: round; }
-    .ambre { fill: #e9a845; }
-    .vous .epaules { fill: #aab0bf; }
-    .vous .tete { fill: #ece8df; }
-    .vous-anneau { fill: none; stroke: #ece8df; stroke-opacity: 0.35; }
+    .il-aiguillage .traverses { stroke: #252d43; }
+    .il-aiguillage .rails { fill: #8c94a8; }
+    .il-aiguillage .ouvrier .epaules { fill: #6b7489; }
+    .il-aiguillage .ouvrier .tete { fill: #ece8df; }
+    .il-aiguillage .wagon-caisse { fill: #1d2437; stroke: #ece8df; stroke-width: 1.5; }
+    .il-aiguillage .wagon-lattes { stroke: #858da0; stroke-width: 1; }
+    .il-aiguillage .vitesse { stroke: #858da0; stroke-width: 1.5; stroke-linecap: round; }
+    .il-aiguillage .levier-socle { fill: #1d2437; stroke: #3a4357; }
+    .il-aiguillage .levier-tige { stroke: #ece8df; stroke-width: 3; stroke-linecap: round; }
+    .il-aiguillage .ambre { fill: #e9a845; }
+    .il-aiguillage .vous .epaules { fill: #aab0bf; }
+    .il-aiguillage .vous .tete { fill: #ece8df; }
+    .il-aiguillage .vous-anneau { fill: none; stroke: #ece8df; stroke-opacity: 0.35; }
     /* Le wagon avance lentement vers l'aiguillage, une seule fois. */
-    .wagon { animation: approche 16s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    @keyframes approche { from { transform: translateX(0); } to { transform: translateX(70px); } }
-    @media (prefers-reduced-motion: reduce) { .wagon { animation: none; } }
+    .il-aiguillage .wagon { animation: aiguillage-approche 16s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes aiguillage-approche { from { transform: translateX(0); } to { transform: translateX(70px); } }
+    @media (prefers-reduced-motion: reduce) { .il-aiguillage .wagon { animation: none; } }
   </style>
   <defs>
     <mask id="ai-rails" maskUnits="userSpaceOnUse" x="0" y="0" width="640" height="280">
@@ -37,8 +37,8 @@
       <rect width="640" height="280" fill="url(#ai-fondu)"/>
     </mask>
     <g id="ai-ouvrier" class="ouvrier">
-      <rect class="epaules" x="-12" y="-5" width="24" height="10" rx="5"/>
-      <circle class="tete" r="5.5"/>
+      <rect fill="#6b7489" x="-12" y="-5" width="24" height="10" rx="5"/>
+      <circle fill="#ece8df" r="5.5"/>
     </g>
   </defs>
 

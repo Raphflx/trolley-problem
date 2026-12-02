@@ -1,0 +1,74 @@
+<svg class="il il-accident" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" role="img" aria-label="Vue de dessus d'une route de nuit, dans un virage : la voiture arrêtée en travers, phares allumés. Devant elle, le vélo couché et le cycliste au sol, près d'une ambulance. Votre ami et vous, à côté de la voiture. La police arrive au loin.">
+  <style>
+    .il-accident .route { fill: none; stroke: #151b2b; stroke-width: 96; }
+    .il-accident .bord { fill: none; stroke: #3a4357; stroke-width: 1.5; }
+    .il-accident .axe { fill: none; stroke: #3a4357; stroke-width: 2; stroke-dasharray: 14 14; }
+    .il-accident .phare { fill: url(#ac-phare); }
+    .il-accident .caisse { fill: #1d2437; stroke: #ece8df; stroke-width: 1.5; }
+    .il-accident .vitre { fill: #252d43; }
+    .il-accident .velo { fill: none; stroke: #aab0bf; stroke-width: 1.5; }
+    .il-accident .personne .epaules { fill: #6b7489; }
+    .il-accident .personne .tete { fill: #ece8df; }
+    .il-accident .croix { fill: #ece8df; }
+    .il-accident .gyro { fill: #5d79b0; }
+    .il-accident .vous-anneau { fill: none; stroke: #e9a845; stroke-width: 1.5; }
+    .il-accident .vous .epaules { fill: #aab0bf; }
+    .il-accident .vous .tete { fill: #ece8df; }
+    /* La police approche ; son gyrophare clignote. Ce que vous direz est votre seul levier (en ambre). */
+    .il-accident .police { animation: accident-arrive 16s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes accident-arrive { from { transform: translateX(0); } to { transform: translateX(-40px); } }
+    .il-accident .gyro { animation: accident-gyro 1.2s steps(2, jump-none) infinite; }
+    @keyframes accident-gyro { from { opacity: 1; } to { opacity: 0.25; } }
+    @media (prefers-reduced-motion: reduce) { .il-accident .police, .il-accident .gyro { animation: none; } }
+  </style>
+  <defs>
+    <linearGradient id="ac-phare" x1="0" x2="1">
+      <stop offset="0" stop-color="#ece8df" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#ece8df" stop-opacity="0"/>
+    </linearGradient>
+    <g id="ac-personne" class="personne">
+      <rect fill="#6b7489" x="-12" y="-5" width="24" height="10" rx="5"/>
+      <circle fill="#ece8df" r="5.5"/>
+    </g>
+  </defs>
+
+  <!-- La route en virage -->
+  <path class="route" d="M-20 120 H220 C320 120 330 200 440 200 H660"/>
+  <path class="bord" d="M-20 72 H220 C350 72 360 152 440 152 H660 M-20 168 H220 C300 168 310 248 440 248 H660"/>
+  <path class="axe" d="M-20 120 H220 C320 120 330 200 440 200 H660"/>
+
+  <!-- La voiture, arrêtée en travers, phares vers le cycliste -->
+  <g transform="rotate(22 240 128)">
+    <path class="phare" d="M284 112 L380 92 V170 L284 146 Z"/>
+    <rect class="caisse" x="196" y="110" width="88" height="40" rx="8"/>
+    <rect class="vitre" x="218" y="114" width="36" height="32" rx="4"/>
+  </g>
+
+  <!-- Le vélo et le cycliste -->
+  <g transform="rotate(-30 352 178)">
+    <circle class="velo" cx="334" cy="178" r="12"/>
+    <circle class="velo" cx="372" cy="178" r="12"/>
+    <path class="velo" d="M334 178 L350 164 H366 L372 178 M350 164 L356 178"/>
+  </g>
+  <use href="#ac-personne" transform="translate(384 214) rotate(70)"/>
+
+  <!-- L'ambulance, déjà là -->
+  <rect class="caisse" x="452" y="214" width="96" height="40" rx="4"/>
+  <rect class="croix" x="494" y="226" width="12" height="4" rx="1"/>
+  <rect class="croix" x="498" y="222" width="4" height="12" rx="1"/>
+
+  <!-- Votre ami et vous -->
+  <use href="#ac-personne" x="190" y="196"/>
+  <g class="vous" transform="translate(150 206)">
+    <circle class="vous-anneau" r="16"/>
+    <rect class="epaules" x="-12" y="-5" width="24" height="10" rx="5"/>
+    <circle class="tete" r="5.5"/>
+  </g>
+
+  <!-- La police, qui arrive -->
+  <g class="police">
+    <rect class="caisse" x="610" y="182" width="88" height="38" rx="8"/>
+    <rect class="vitre" x="638" y="186" width="30" height="30" rx="4"/>
+    <rect class="gyro" x="646" y="194" width="14" height="14" rx="2"/>
+  </g>
+</svg>

@@ -15,6 +15,7 @@ const etat = {
   partie: null,
   infos: null,
   minuteur: null, // { id, fin, duree, annonces:Set, tick }
+  illustrations: new Map(), // chemin → contenu SVG (préchargé)
   pauseDebut: null, // instant où la confirmation de sortie s'est ouverte
   resultatPartie: null,
 };
@@ -106,12 +107,14 @@ function demarrerMinuteur(dilemme) {
 function mettreEnPause() {
   etat.pauseDebut = performance.now();
   if (etat.minuteur) cancelAnimationFrame(etat.minuteur.id);
+  $('#illustration-dilemme').classList.add('en-pause');
 }
 
 function reprendre() {
   if (etat.pauseDebut === null) return;
   const duree = performance.now() - etat.pauseDebut;
   etat.pauseDebut = null;
+  $('#illustration-dilemme').classList.remove('en-pause');
   const { partie } = etat;
   if (partie && partie.debutAffichage !== null) partie.debutAffichage += duree;
   if (etat.minuteur) {
@@ -175,6 +178,42 @@ function afficherVoie(index, total) {
   });
 }
 
+/** Charge le contenu SVG d'une illustration (une seule fois par fichier). */
+function chargerIllustration(chemin) {
+  if (!etat.illustrations.has(chemin)) {
+    etat.illustrations.set(chemin, fetch(chemin, { cache: 'no-cache' })
+      .then((r) => {
+        if (!r.ok) throw new Error(`${r.status}`);
+        return r.text();
+      })
+      .catch((erreur) => {
+        console.warn(`Illustration introuvable : ${chemin} (${erreur.message})`);
+        return null;
+      }));
+  }
+  return etat.illustrations.get(chemin);
+}
+
+/**
+ * Insère l'illustration du dilemme (SVG en ligne, pour que ses animations
+ * suivent la pause et la durée du minuteur). Sans illustration, rien ne
+ * s'affiche et la mise en page reste celle d'origine.
+ */
+async function afficherIllustration(dilemme) {
+  const figure = $('#illustration-dilemme');
+  figure.replaceChildren();
+  figure.hidden = true;
+  figure.classList.remove('en-pause');
+  if (!dilemme.illustration) return;
+  // Les animations liées au minuteur (la crue qui monte…) durent autant que lui.
+  figure.style.setProperty('--duree-minuteur', `${dilemme.minuteur || 20}s`);
+  const svg = await chargerIllustration(dilemme.illustration);
+  // Le joueur a pu passer au dilemme suivant pendant le chargement.
+  if (!svg || etat.partie?.dilemmeCourant !== dilemme) return;
+  figure.innerHTML = svg;
+  figure.hidden = false;
+}
+
 function afficherDilemme() {
   const { partie } = etat;
   const d = partie.dilemmeCourant;
@@ -184,6 +223,7 @@ function afficherDilemme() {
   afficherVoie(partie.index, partie.total);
   $('#titre-dilemme').textContent = d.titre;
   $('#texte-dilemme').textContent = d.texte;
+  afficherIllustration(d);
 
   const zone = $('#options');
   zone.replaceChildren();
@@ -345,6 +385,9 @@ async function demarrer() {
   try {
     etat.donnees = await chargerDonnees();
     $('#nb-dilemmes').textContent = String(etat.donnees.dilemmes.length);
+    // Préchargement des illustrations pendant l'accueil, pour qu'elles
+    // apparaissent en même temps que le texte.
+    etat.donnees.dilemmes.forEach((d) => d.illustration && chargerIllustration(d.illustration));
   } catch (erreur) {
     console.error(erreur);
     $('#message-erreur').textContent = erreur.message;

@@ -1,0 +1,64 @@
+<svg class="il il-vedette" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" role="img" aria-label="Vue de dessus de la mer, de nuit : votre vedette, phare allumé. Tout près, dans le faisceau, un adolescent agrippé à une bouée. Plus loin, un canot retourné auquel s'accrochent six personnes.">
+  <style>
+    .il-vedette .houle { fill: none; stroke: #252d43; stroke-width: 1.5; stroke-linecap: round; }
+    .il-vedette .faisceau { fill: url(#ve-faisceau); }
+    .il-vedette .coque { fill: #1d2437; stroke: #ece8df; stroke-width: 1.5; stroke-linejoin: round; }
+    .il-vedette .cabine { fill: #252d43; stroke: #858da0; }
+    .il-vedette .barre { fill: none; stroke: #e9a845; stroke-width: 2; }
+    .il-vedette .ambre { fill: #e9a845; }
+    .il-vedette .bouee { fill: none; stroke: #ece8df; stroke-width: 3; }
+    .il-vedette .canot { fill: #1d2437; stroke: #858da0; stroke-width: 1.5; }
+    .il-vedette .tete { fill: #ece8df; }
+    .il-vedette .onde { fill: none; stroke: #858da0; stroke-width: 1.2; stroke-dasharray: 3 4; }
+    .il-vedette .vous { fill: #ece8df; }
+    .il-vedette .vous-anneau { fill: none; stroke: #ece8df; stroke-opacity: 0.35; }
+    /* La houle passe ; l'appel radio du canot revient. */
+    .il-vedette .vagues { animation: vedette-houle 8s ease-in-out infinite alternate; }
+    @keyframes vedette-houle { to { transform: translateX(-24px); } }
+    .il-vedette .onde { animation: vedette-appel 2.4s ease-out infinite; }
+    @keyframes vedette-appel { from { opacity: 0.9; } to { opacity: 0.1; } }
+    @media (prefers-reduced-motion: reduce) { .il-vedette .vagues, .il-vedette .onde { animation: none; } }
+  </style>
+  <defs>
+    <radialGradient id="ve-faisceau" cx="150" cy="150" r="170" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ece8df" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="#ece8df" stop-opacity="0"/>
+    </radialGradient>
+    <path id="ve-vague" d="M0 0 q8 -5 16 0 t16 0"/>
+  </defs>
+
+  <!-- La houle -->
+  <g class="vagues houle">
+    <use href="#ve-vague" x="40" y="40"/><use href="#ve-vague" x="200" y="24"/><use href="#ve-vague" x="380" y="52"/>
+    <use href="#ve-vague" x="560" y="30"/><use href="#ve-vague" x="90" y="250"/><use href="#ve-vague" x="300" y="236"/>
+    <use href="#ve-vague" x="470" y="256"/><use href="#ve-vague" x="620" y="210"/><use href="#ve-vague" x="20" y="150"/>
+    <use href="#ve-vague" x="420" y="120"/><use href="#ve-vague" x="340" y="190"/>
+  </g>
+
+  <!-- Le faisceau de votre lampe, vers l'adolescent -->
+  <path class="faisceau" d="M150 150 L292 86 L300 196 Z"/>
+
+  <!-- La vedette -->
+  <path class="coque" d="M64 132 H140 Q170 132 184 150 Q170 168 140 168 H64 Z"/>
+  <rect class="cabine" x="90" y="138" width="36" height="24" rx="3"/>
+  <circle class="barre" cx="108" cy="150" r="7"/>
+  <circle class="ambre" cx="108" cy="150" r="2.5"/>
+  <g transform="translate(150 150)">
+    <circle class="vous-anneau" r="12"/>
+    <circle class="vous" r="5.5"/>
+  </g>
+
+  <!-- L'adolescent, à quelques mètres -->
+  <circle class="bouee" cx="258" cy="142" r="14"/>
+  <circle class="tete" cx="258" cy="142" r="5.5"/>
+
+  <!-- Le canot retourné, plus loin, et six personnes -->
+  <rect class="canot" x="496" y="128" width="84" height="32" rx="14" transform="rotate(-8 538 144)"/>
+  <circle class="tete" cx="490" cy="126" r="5"/>
+  <circle class="tete" cx="512" cy="116" r="5"/>
+  <circle class="tete" cx="540" cy="112" r="5"/>
+  <circle class="tete" cx="586" cy="130" r="5"/>
+  <circle class="tete" cx="566" cy="168" r="5"/>
+  <circle class="tete" cx="508" cy="172" r="5"/>
+  <path class="onde" d="M596 96 a24 24 0 0 1 20 20 M604 82 a40 40 0 0 1 28 30"/>
+</svg>

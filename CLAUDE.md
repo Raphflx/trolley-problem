@@ -55,6 +55,7 @@ Une partie dure **10 à 15 minutes**, avec 12 à 15 dilemmes.
 │   ├── dilemmes.json
 │   ├── profils.json
 │   └── textes.json      # textes d'interprétation par axe et par seuil
+├── illustrations/       # un SVG animé par dilemme (voir section 5.4)
 ├── lib/
 │   └── chart.umd.min.js
 ├── fonts/               # polices locales (Newsreader, Atkinson Hyperlegible Next) et leurs licences OFL
@@ -136,6 +137,7 @@ Règles :
 - `points` : entiers de **−2 à +2**. Un axe absent vaut 0.
 - `passive: true` signale l'option « ne rien faire ». Elle s'affiche comme **un vrai bouton**, visuellement de même importance que les autres : le joueur doit sentir que c'est un choix.
 - `jumeau` (facultatif) : les dilemmes du même `groupe` testent la même logique avec un habillage différent. `logique` associe chaque option à une lettre ; deux options de même lettre dans deux dilemmes jumeaux sont considérées comme cohérentes.
+- `illustration` (facultatif) : chemin du fichier SVG, ex. `"illustrations/levier.svg"`. Sans ce champ, le dilemme s'affiche sans image.
 - `minuteur` (facultatif) : nombre de secondes. Si le temps s'écoule, l'option `passive` est choisie automatiquement. **Le joueur doit voir le compte à rebours et savoir dès le début du dilemme que l'inaction sera le choix par défaut.** Utiliser au maximum sur 2 ou 3 dilemmes.
 
 ### 5.2 `profils.json`
@@ -158,6 +160,20 @@ Le profil attribué est celui dont les axes `dominants` correspondent le mieux a
 Pour chaque axe du radar, un texte pour un score **élevé (≥ 70)** et un pour un score **faible (≤ 30)**. Rien n'est affiché entre les deux. Sur l'écran de résultats, n'afficher que les **3 textes les plus marqués** (scores les plus éloignés de 50), pour ne pas noyer le joueur.
 
 Ajouter aussi les textes du curseur Instinct/Réflexion (3 zones) et de la jauge de Cohérence (3 zones : < 50 %, 50-79 %, ≥ 80 %).
+
+### 5.4 Illustrations (`illustrations/*.svg`)
+
+Un plan de situation par dilemme, dessiné en SVG, affiché entre la barre de progression et le titre. Le SVG est inséré dans la page (pas de balise `<img>`) pour que ses animations suivent la pause et le minuteur. Il est décoratif (`aria-hidden`) : le texte du dilemme dit tout.
+
+Conventions :
+- **Cadre** : `viewBox="0 0 640 280"`, fond transparent, couleurs de la palette « poste de nuit » écrites en dur dans le fichier (les variables CSS ne sont pas utilisées, pour que le fichier reste lisible seul).
+- **Ambre** : uniquement ce sur quoi le joueur peut agir (levier, vanne, portes, dose, formulaire…). Couleurs ajoutées seulement quand elles ont un sens : eau `#5d79b0`, feu `#c8693a`.
+- **Personnes** : symboles simples (vue de dessus : tête claire sur épaules grises ; vue en coupe : tête et corps). Pas de visage, pas de blessure. « Vous » est entouré d'un anneau. Les deux camps d'un dilemme ont le même poids visuel.
+- **Animations** : lentes, une seule fois ou en boucle discrète, toutes coupées par `prefers-reduced-motion`. Une animation liée au minuteur utilise `var(--duree-minuteur)`, que le jeu fixe à la durée du minuteur.
+- **Isolation** : la racine porte `class="il il-<id>"`. Toutes les règles CSS du fichier commencent par `.il-<id>`, les `@keyframes` et les `id` sont préfixés, car le SVG est inséré dans la page. Les éléments réutilisés par `<use>` reçoivent leurs couleurs en attributs (les sélecteurs CSS ne les atteignent pas).
+- Les dilemmes jumeaux reprennent la même composition.
+
+`outils/apercu-illustrations.html` affiche toutes les illustrations dans un écran de dilemme fictif.
 
 ---
 
@@ -273,7 +289,6 @@ Ne pas publier `CLAUDE.md`, `outils/` ni `tests/` en production. Si une modifica
 
 - **Analyse par IA en option** à la fin de la partie : dialogue avec le joueur sur ses contradictions, analyse de justifications écrites. L'appel à l'API devra passer par un serveur (jamais de clé d'API dans le navigateur).
 - **Comparaison avec les autres joueurs**, éventuellement par tranche d'âge ou situation, qui nécessitera l'enregistrement anonyme décrit en section 8.
-- Illustrations des dilemmes.
 
 Garder le code modulaire pour que ces ajouts restent simples.
 
