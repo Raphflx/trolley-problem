@@ -12,10 +12,10 @@
     .il-passerelle .coupe { fill: none; stroke: #e9a845; stroke-width: 2.5; stroke-linecap: round; }
     .il-passerelle .ambre { fill: #e9a845; }
     .il-passerelle .effiloche { fill: none; stroke: #ece8df; stroke-width: 1.2; stroke-linecap: round; }
-    /* La passerelle oscille ; les cordes s'effilochent pendant les 15 secondes. */
+    /* La passerelle oscille ; les cordes s'effilochent pendant les 30 secondes du minuteur. */
     .il-passerelle .pont { animation: passerelle-oscille 3.2s ease-in-out infinite alternate; transform-origin: 320px 60px; }
     @keyframes passerelle-oscille { from { transform: rotate(-0.5deg); } to { transform: rotate(0.5deg); } }
-    .il-passerelle .effiloche { stroke-dasharray: 14; stroke-dashoffset: 14; animation: passerelle-cede var(--duree-minuteur, 15s) linear forwards; }
+    .il-passerelle .effiloche { stroke-dasharray: 14; stroke-dashoffset: 14; animation: passerelle-cede var(--duree-minuteur, 30s) linear forwards; }
     @keyframes passerelle-cede { to { stroke-dashoffset: 0; } }
     @media (prefers-reduced-motion: reduce) { .il-passerelle .pont, .il-passerelle .effiloche { animation: none; } .il-passerelle .effiloche { stroke-dashoffset: 4; } }
   </style>

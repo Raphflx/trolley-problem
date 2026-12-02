@@ -196,7 +196,7 @@
       }
     ],
     "jumeau": { "groupe": "sacrifice-1-pour-5", "logique": { "ouvrir": "A", "rien": "B" } },
-    "minuteur": 20
+    "minuteur": 30
   },
   {
     "id": "secret",
@@ -324,6 +324,6 @@
         "points": { "principes": 1, "loyaute": 1, "interventionnisme": -2, "risque": 2 }
       }
     ],
-    "minuteur": 15
+    "minuteur": 30
   }
 ]

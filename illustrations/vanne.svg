@@ -12,10 +12,10 @@
     .il-vanne .fenetre { fill: #252d43; }
     .il-vanne .ambre { fill: #e9a845; }
     .il-vanne .ambre-trait { fill: none; stroke: #e9a845; stroke-width: 2.5; }
-    /* L'eau coule ; la crue vanne-monte pendant les 20 secondes du minuteur. */
+    /* L'eau coule ; la crue monte pendant les 30 secondes du minuteur. */
     .il-vanne .eau-vanne-flux { animation: vanne-flux 1.6s linear infinite; }
     @keyframes vanne-flux { to { stroke-dashoffset: -24; } }
-    .il-vanne .niveau { animation: vanne-monte var(--duree-minuteur, 20s) linear forwards; }
+    .il-vanne .niveau { animation: vanne-monte var(--duree-minuteur, 30s) linear forwards; }
     @keyframes vanne-monte { from { transform: translateY(0); } to { transform: translateY(-18px); } }
     @media (prefers-reduced-motion: reduce) { .il-vanne .eau-vanne-flux, .il-vanne .niveau { animation: none; } }
   </style>
